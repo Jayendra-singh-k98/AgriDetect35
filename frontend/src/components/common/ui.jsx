@@ -12,7 +12,7 @@ export const Stat = ({ icon: Icon, label, value }) => (
   </Card>
 );
 export const LeafArt = ({ src, className = "" }) =>
-  src ? <img src={src} alt="Uploaded leaf" className={`object-cover ${className}`} />
+  src ? <img src={src} alt="" className={`object-cover ${className}`} />
   : <div className={`flex items-center justify-center bg-linear-to-br from-green-300 to-green-700 text-white ${className}`} role="img" aria-label="Sample leaf placeholder"><Leaf size={40} /></div>;
 export const btn = "inline-flex items-center justify-center gap-2 rounded-xl bg-green-800 px-5 py-2.5 font-medium text-white transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 disabled:opacity-50";
 export const btn2 = "inline-flex items-center justify-center gap-2 rounded-xl border border-green-800 px-5 py-2.5 font-medium text-green-800 transition hover:bg-green-50 dark:text-green-100 dark:hover:bg-green-900";

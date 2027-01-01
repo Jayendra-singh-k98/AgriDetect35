@@ -2,3 +2,5 @@
 @custom-variant dark (&:where(.dark, .dark *));
 body { @apply bg-green-50 text-green-900; font-family: system-ui, sans-serif; }
 .dark body { @apply bg-green-950 text-green-50; }
+button:not(:disabled) {cursor:pointer}
+:lang(hi) :is(h1,h2,h3,p) {line-height:1.55}

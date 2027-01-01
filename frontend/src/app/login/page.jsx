@@ -1,2 +1,1 @@
-import AuthForm from "../../components/common/AuthForm";
-export default function Login() { return <AuthForm />; }
+export {default} from "../dashboard/page";

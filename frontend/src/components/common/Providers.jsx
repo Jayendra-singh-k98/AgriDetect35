@@ -1,8 +1,33 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {describe} from "../../data/guide";
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 export default function Providers({ children }) {
+  const [hi,setHi]=useState(false)
+  const [records,setRecords]=useState([])
+  const [ready,setReady]=useState(false)
+  const t=(en,hindi)=>hi?hindi:en
+  useEffect(()=>{
+    try {
+      setHi(localStorage.language==="hi")
+      setRecords(JSON.parse(localStorage.getItem("agri-scans")||"[]"))
+    } catch {}
+    setReady(true)
+  },[])
+  useEffect(()=>{document.documentElement.lang=hi?"hi":"en"},[hi])
+  function toggle(){
+    setHi(!hi)
+    try{localStorage.language=hi?"en":"hi"}catch{}
+  }
+  function update(next){
+    setRecords(next)
+    try{localStorage.setItem("agri-scans",JSON.stringify(next))}
+    catch{toast(t("Storage full. This report is temporary.","जगह कम है। यह रिपोर्ट अस्थायी है।"))}
+  }
+  const save=record=>update([record,...records].slice(0,50))
+  const clear=()=>update([])
+  const scans=records.map(r=>describe(r,hi))
   const [theme, setTheme] = useState("light");
   const [toasts, setToasts] = useState([]);
   useEffect(() => { setTheme(localStorage.getItem("theme") || "light"); }, []);
@@ -16,7 +41,7 @@ export default function Providers({ children }) {
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3000);
   }, []);
   return (
-    <Ctx.Provider value={{ theme, setTheme, toast }}>
+    <Ctx.Provider value={{ hi,t,toggle,scans,save,clear,ready,theme, setTheme, toast }}>
       {children}
       <div className="fixed bottom-4 right-4 z-50 space-y-2" role="status" aria-live="polite">
         {toasts.map((t) => <div key={t.id} className="rounded-xl bg-green-800 px-4 py-2 text-sm text-white shadow-lg">{t.msg}</div>)}
