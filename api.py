@@ -1,5 +1,8 @@
 """Serve the trained MobileNetV3-Small model with a bounded CPU footprint."""
 import io
+import base64
+import hashlib
+from pydantic import BaseModel
 import json
 from pathlib import Path
 from threading import Lock
@@ -7,7 +10,7 @@ from threading import Lock
 from segmentation import leaf_mask, composite
 import numpy as np
 import onnxruntime as ort
-from fastapi import FastAPI, HTTPException, Request, UploadFile
+from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -18,6 +21,10 @@ PUBLIC = ROOT / "frontend/public"
 meta = json.loads((PUBLIC / "model.json").read_text())
 care = json.loads((ROOT/'frontend/src/data/care.json').read_text(encoding='utf8'))
 classes, size = meta["classes"], meta["size"]
+crops = json.loads((ROOT/'frontend/src/data/crops.json').read_text(encoding='utf8'))
+ranges = {en:range(start, end+1) for _,en,_,start,end in crops}
+assert sorted(i for ids in ranges.values() for i in ids) == list(range(len(classes)))
+assert meta['integrity'] == 'sha256-'+base64.b64encode(hashlib.sha256((PUBLIC/'leaf.onnx').read_bytes()).digest()).decode()
 options = ort.SessionOptions()
 options.intra_op_num_threads = 1
 options.inter_op_num_threads = 1
@@ -25,7 +32,7 @@ session = ort.InferenceSession(str(PUBLIC / "leaf.onnx"), options,
                                providers=["CPUExecutionProvider"])
 assert session.get_outputs()[0].shape[-1] == len(classes) == 38
 lock = Lock()
-app = FastAPI(title="AgriDetect AI", version="3.0")
+app = FastAPI(title="AgriDetect AI", version="4.0")
 MB = 1024 * 1024
 
 
@@ -50,7 +57,7 @@ app.add_middleware(CORSMiddleware,
 
 @app.get("/api/health")
 def health():
-    return {"ready": True, "model": "MobileNetV3-Small", "classes": classes, "size":size, "integrity":meta["integrity"], "explanation":"Grad-CAM"}
+    return {"crops": list(ranges), "ready": True, "model": "MobileNetV3-Small", "classes": classes, "size":size, "integrity":meta["integrity"], "explanation":"Grad-CAM"}
 
 
 @app.get("/api/model")
@@ -59,8 +66,34 @@ def browser_model():
                         headers={"Cache-Control":"public, max-age=86400"})
 
 
-@app.post("/api/predict")
-def predict(file: UploadFile):
+class Guidance(BaseModel):
+    practice: list[str]
+    chemical: list[str]
+    source: str
+
+
+class Prediction(BaseModel):
+    label: str
+    score: float
+    uncertain: bool
+    cropMismatch: bool
+    gradcam: list[list[float]]
+    edgeChanged: bool
+    lightChanged: bool
+    backgroundChanged: bool | None
+    careAgrees: bool
+    managementFamily: str
+    recommendation: Guidance | None
+    guidanceLanguages: list[str]
+    precaution: list[str]
+    modelIntegrity: str
+
+
+@app.post("/api/predict", response_model=Prediction)
+def predict(file: UploadFile, expected: str | None = Form(None, description="Optional English crop name from /api/health")):
+    """Return a class score, Grad-CAM grid, sensitivity checks and eligible care guidance."""
+    if expected and expected not in ranges:
+        raise HTTPException(422, "Unsupported crop. See /api/health for accepted names.")
     if not lock.acquire(timeout=8):
         raise HTTPException(503, "Busy, please retry")
     try:
@@ -105,8 +138,9 @@ def predict(file: UploadFile):
         family = int(management[0].argmax())
         agrees = family == meta['careRoute'][winner] and management[0,family] >= .75
         edge = bool(other.argmax() != winner)
-        uncertain = score < .75 or edge or cam.max() <= 0 or lighting or background is not False or not agrees
-        return {"label": classes[winner], "score": score, "uncertain": bool(uncertain),
+        mismatch = bool(expected and winner not in ranges[expected])
+        uncertain = mismatch or score < .75 or edge or cam.max() <= 0 or lighting or background is not False or not agrees
+        return {"modelIntegrity":meta["integrity"],"cropMismatch":mismatch,"label": classes[winner], "score": score, "uncertain": bool(uncertain),
                 "gradcam": cam[0].tolist(), "edgeChanged": edge,
                 "lightChanged":lighting, "backgroundChanged":background, "careAgrees":bool(agrees),
                 "managementFamily":meta['families'][family],

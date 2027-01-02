@@ -1,10 +1,5 @@
 // Indexed by the sorted class names in the training CSV.
-const crops=[
-['🍅','Tomato','टमाटर',28,37],['🥔','Potato','आलू',20,22],['🌽','Maize','मक्का',7,10],
-['🍎','Apple','सेब',0,3],['🍇','Grape','अंगूर',11,14],['🫑','Bell pepper','शिमला मिर्च',18,19],
-['🍓','Strawberry','स्ट्रॉबेरी',26,27],['🍑','Peach','आड़ू',16,17],['🍒','Cherry','चेरी',5,6],
-['🍊','Orange','संतरा',15,15],['🎃','Squash','कद्दू वर्ग',25,25],['🫐','Blueberry','ब्लूबेरी',4,4],
-['🌱','Soybean','सोयाबीन',24,24],['🌿','Raspberry','रसभरी',23,23]]
+import crops from "./crops.json"
 const healthy=['Healthy appearance','स्वस्थ दिखने वाला पत्ता',0,'No clear match to a covered disease','सूची में शामिल रोग का स्पष्ट संकेत नहीं']
 const early=['Early blight','अगेती झुलसा रोग',1,'Brown spots with rings on older leaves','पुराने पत्तों पर छल्लेदार भूरे धब्बे']
 const late=['Late blight','पछेती झुलसा रोग',2,'Rapidly spreading, water-soaked dark patches','तेज़ी से फैलते पानी जैसे गीले गहरे धब्बे']

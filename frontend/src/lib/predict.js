@@ -1,4 +1,4 @@
-import {checkConditions} from "./reliability.mjs"
+import {inferPixels} from "./inference.mjs"
 let session,localAPI
 const service="https://agridetect35-api.onrender.com"
 
@@ -15,7 +15,9 @@ export async function loadBrowserModel(local){
   if(!res.ok)throw new Error("Model unavailable")
   return {weights:new Uint8Array(await res.arrayBuffer()),classes:info.classes}
  }catch{
-  return {weights:"/leaf.onnx?v="+encodeURIComponent(local.integrity),classes:local.classes}
+  const fallback=await fetch("/leaf.onnx?v="+encodeURIComponent(local.integrity),{integrity:local.integrity})
+  if(!fallback.ok)throw Error("Model unavailable")
+  return {weights:new Uint8Array(await fallback.arrayBuffer()),classes:local.classes}
  }finally{clearTimeout(timer)}
 }
 
@@ -27,8 +29,7 @@ function draw(img,size){
  ctx.drawImage(img,0,0,size,size)
  return ctx
 }
-async function predict({img,file}){
- const local=await (await fetch('/model.json')).json()
+async function predict({img,file,expected,local}){
  const {size}=local
  const ctx=draw(img,size)
  const pixels=ctx.getImageData(0,0,size,size).data,n=size*size
@@ -47,13 +48,15 @@ async function predict({img,file}){
  if(localAPI?.integrity===local.integrity){
   const data=new FormData()
   data.append('file',file)
+  if(expected)data.append('expected',expected)
   const res=await fetch('/api/predict',{method:'POST',body:data})
   if(res.status===422)throw Error("unsupported")
   if(!res.ok)throw Error()
-  const {label,score,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await res.json()
-  return {engine:"api",id:localAPI.classes.indexOf(label),score,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}
+  const {label,modelIntegrity,cropMismatch,score,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await res.json()
+  if(modelIntegrity!==local.integrity)throw Error("Model updated. Reload the page.")
+  return {engine:"api",cropMismatch,id:localAPI.classes.indexOf(label),score,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}
  }
- if(!session){
+ if(!session||session.integrity!==local.integrity){
   if(!window.ort)await new Promise((resolve,reject)=>{
    const s=document.createElement('script')
    s.src='/ort.wasm.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)
@@ -62,44 +65,24 @@ async function predict({img,file}){
   window.ort.env.wasm.numThreads=1
   const {weights,classes}=await loadBrowserModel(local)
   const runtime=await window.ort.InferenceSession.create(weights,{executionProviders:['wasm']})
-  session={runtime,classes}
+  session={runtime,classes,integrity:local.integrity}
  }
 
- const x=new Float32Array(n*3)
- for(let c=0;c<3;c++)for(let i=0;i<n;i++)x[c*n+i]=(pixels[4*i+c]/255-[.485,.456,.406][c])/[.229,.224,.225][c]
- const {scores,gradcam,similarity,management}=await session.runtime.run({leaf:new window.ort.Tensor('float32',x,[1,3,size,size])})
- if(!Number.isFinite(similarity?.data[0])||similarity.data[0]<local.minimumSimilarity)throw Error("unsupported")
- const max=Math.max(...scores.data)
- const masked=new Float32Array(x.length)
- const edge=Math.floor(size/10)
- for(let c=0;c<3;c++)for(let y=edge;y<size-edge;y++){
-  const off=c*n+y*size
-  masked.set(x.subarray(off+edge,off+size-edge),off+edge)
- }
- const other=await session.runtime.run({leaf:new window.ort.Tensor('float32',masked,[1,3,size,size])},['scores'])
- const edgeChanged=other.scores.data.indexOf(Math.max(...other.scores.data))!==scores.data.indexOf(max)
- const winner=scores.data.indexOf(max)
- const family=management.data.indexOf(Math.max(...management.data))
- const careAgrees=family===local.careRoute[winner]&&management.data[family]>=.75
- const checks=await checkConditions(pixels,async input=>{
-   const out=await session.runtime.run({leaf:new window.ort.Tensor('float32',input,[1,3,size,size])},['scores'])
-   return out.scores.data.indexOf(Math.max(...out.scores.data))!==winner
- })
- const grid=Array.from({length:5},(_,y)=>Array.from(gradcam.data.slice(y*5,y*5+5)))
- return {engine:"browser",edgeChanged,careAgrees,...checks,gradcam:grid,id:local.classes.indexOf(session.classes[scores.data.indexOf(max)]),score:1/scores.data.reduce((sum,v)=>sum+Math.exp(v-max),0)}
+ return inferPixels(pixels,local,session.runtime,window.ort.Tensor)
 }
 
-export async function analyzeLeaf(file,url){
+export async function analyzeLeaf(file,url,expected){
  const img=new Image()
  img.src=url
  await img.decode()
  if(img.width*img.height>25000000)throw new Error("size")
- const {id:index,score,engine,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await predict({img,file})
+ const local=await (await fetch('/model.json',{cache:"no-cache"})).json()
+ const {id:index,cropMismatch=false,score,engine,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await predict({img,file,expected,local})
  if(index<0||index>=38||!Number.isFinite(score))throw new Error("Invalid result")
  const canvas=document.createElement("canvas")
  const ratio=Math.min(1,300/Math.max(img.width,img.height))
  canvas.width=Math.max(1,Math.round(img.width*ratio))
  canvas.height=Math.max(1,Math.round(img.height*ratio))
  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height)
- return {id:String(Date.now()),index,score,engine,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees,date:new Date().toISOString(),thumb:canvas.toDataURL("image/jpeg",.75)}
+ return {id:String(Date.now()),index,cropMismatch,modelIntegrity:local.integrity,score,engine,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees,date:new Date().toISOString(),thumb:canvas.toDataURL("image/jpeg",.75)}
 }

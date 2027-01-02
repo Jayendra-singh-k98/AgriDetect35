@@ -103,3 +103,11 @@ A second classifier consumes the same 576 MobileNetV3 features. It learns 11 man
 The selected family must match the predicted disease and each classifier must score at least 0.75. For passing scans, frontend/src/data/care.json supplies the linked English and Hindi practice and chemical guidance for 26 affected classes in model label order. The other 12 classes use monitoring advice. FastAPI returns practice and chemical arrays in English then Hindi for eligible affected scans. No dosage, local registration or cure is inferred. References are educational and local review is necessary.
 
 Run `node frontend/verify-care.cjs` after installing frontend dependencies. On the fixed 190-image API probe, 3 images were rejected and 60 of the remaining 187 were flagged as inconclusive. The 127 remaining predictions passed the checks before any user crop selection.
+
+## Deployment and integration
+
+FastAPI 4.0 exposes the accepted English crop names through GET /api/health. For POST /api/predict, send multipart file and optionally expected, for example Tomato. The response schema documents modelIntegrity, cropMismatch, score, gradcam, edgeChanged, backgroundChanged, lightChanged, managementFamily, careAgrees, uncertain and recommendation. Unknown crop names return 422. A mismatch sets uncertain and suppresses guidance. The public frontend runs prediction on device. It checks the integrity of the remote and bundled model against the same export manifest. Only localhost submits a photo to a matching local API.
+
+To reproduce the integration check, run `python verify_integration.py datasets/plant.zip` and `node frontend/verify-care.cjs` from the repository root after installing Python and frontend dependencies. The first test compares one image per class at equal input resolution to control for browser and Pillow resizing differences. It runs the real browser inference module through WebAssembly and FastAPI through TestClient. It also tests incorrect crop selections. The second test renders reports, checks both languages and exercises uncertainty handling. Neither requires transmitting images over the network.
+
+Scans are stored in the browser under the site origin. Reopen a report in History and select Print / Save PDF to keep a copy in the selected language. Report links depend on the same browser profile and site.

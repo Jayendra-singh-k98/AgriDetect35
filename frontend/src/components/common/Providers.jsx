@@ -12,7 +12,8 @@ export default function Providers({ children }) {
   useEffect(()=>{
     try {
       setHi(localStorage.language==="hi")
-      setRecords(JSON.parse(localStorage.getItem("agri-scans")||"[]"))
+      const stored=JSON.parse(localStorage.getItem("agri-scans")||"[]")
+      if(Array.isArray(stored))setRecords(stored.filter(r=>r&&Number.isInteger(r.index)&&r.index>=0&&r.index<38&&Number.isFinite(r.score)&&(!r.gradcam||Array.isArray(r.gradcam))).slice(0,50))
     } catch {}
     setReady(true)
   },[])
@@ -31,10 +32,10 @@ export default function Providers({ children }) {
   const scans=records.map(r=>({...describe(r,hi),uncertain:inconclusive(r)}))
   const [theme, setTheme] = useState("light");
   const [toasts, setToasts] = useState([]);
-  useEffect(() => { setTheme(localStorage.getItem("theme") || "light"); }, []);
+  useEffect(() => { try { setTheme(localStorage.getItem("theme") || "light") } catch {} }, []);
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
+    try { localStorage.setItem("theme", theme) } catch {}
   }, [theme]);
   const toast = useCallback((msg) => {
     const id = Date.now() + Math.random();

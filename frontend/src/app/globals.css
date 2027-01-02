@@ -4,3 +4,18 @@ body { @apply bg-green-50 text-green-900; font-family: system-ui, sans-serif; }
 .dark body { @apply bg-green-950 text-green-50; }
 button:not(:disabled) {cursor:pointer}
 :lang(hi) :is(h1,h2,h3,p) {line-height:1.55}
+
+@media print {
+  @page { margin: 14mm }
+  header, aside, footer, button { display: none !important }
+  body, main, main * { background-color: white !important; color: #14291d !important; box-shadow: none !important }
+  body { font-size: 10pt; print-color-adjust: exact }
+  main > div, main figure, main li, .report-details > div { break-inside: avoid }
+  main > div { padding: 5pt; margin-bottom: 6pt }
+  main section > div:has(figure) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+  main img { max-height: 55mm }
+  main .report-details { display: block }
+  main a[href^="https://"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere }
+  main .bg-green-700 { background-color: #15803d !important }
+  main .bg-amber-500 { background-color: #f59e0b !important }
+}

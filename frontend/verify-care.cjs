@@ -21,7 +21,7 @@ function compile(path,imports={}){
 
 async function test(){
   const reliability=await import('./src/lib/reliability.mjs')
-  const {describe}=compile('data/guide.js')
+  const {describe}=compile('data/guide.js',{'./crops.json':require('./src/data/crops.json')})
   assert.equal(Object.keys(options).length,26)
   assert.equal(meta.classes.length,38)
   for(const hi of [false,true]){
@@ -30,6 +30,26 @@ async function test(){
       '../common/Providers':{useApp:()=>({t})},'../../data/care.json':options,
       '../../lib/reliability.mjs':reliability
     }).default
+    const base={'../common/Providers':{useApp:()=>({t})}}
+    const Heatmap=compile('components/results/HeatmapTabs.jsx',base).default
+    const reportScan=describe({id:'example',index:29,score:.95,careAgrees:true,edgeChanged:false,
+      lightChanged:false,backgroundChanged:false,gradcam:Array(5).fill([0,.2,.3,.7,1]),
+      expected:'Tomato',date:'2026-11-01T12:00:00Z',thumb:'/leaf.png',engine:'browser'},hi)
+    const Report=compile('components/results/Report.jsx',{
+      '../common/Providers':{useApp:()=>({t,hi,ready:true,scans:[reportScan]})},
+      '../../lib/reliability.mjs':reliability,'./HeatmapTabs':Heatmap,'./Care':Care,
+      '../../data/guide':{crops:require('./src/data/crops.json')},
+      'next/link':'a','next/navigation':{useSearchParams:()=>new URLSearchParams('id=example')},
+      '../layout/AppShell':React.Fragment,'../common/ui':compile('components/common/ui.jsx')
+    }).default
+    const full=()=>render(React.createElement(Report))
+    const html=full()
+    assert(html.includes(t('Print / Save PDF','प्रिंट / PDF सहेजें')))
+    assert(html.includes(options[29].source))
+    assert.equal(html.split('<canvas').length,3)
+    reportScan.cropMismatch=true
+    assert(!full().includes(options[29].source))
+    assert(full().includes(t("Inconclusive scan","नतीजा अनिश्चित")))
     for(const [index,label] of meta.classes.entries()){
       const scan=describe({index,gradcam:[[1]],edgeChanged:false,lightChanged:false,
         backgroundChanged:false,score:.92,careAgrees:true},hi)

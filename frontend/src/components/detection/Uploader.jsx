@@ -32,9 +32,9 @@ export default function Uploader() {
     setLoading(true)
     setError("")
     try {
-      const record=await analyzeLeaf(file,img)
+      const record=await analyzeLeaf(file,img,expected)
       const crop=crops.find(c=>c[1]===expected)
-      save({...record,expected,cropMismatch:Boolean(crop && (record.index<crop[3]||record.index>crop[4]))})
+      save({...record,expected,cropMismatch:record.cropMismatch||Boolean(crop && (record.index<crop[3]||record.index>crop[4]))})
       router.push("/results/report/?id="+record.id)
     } catch(e){
       setError(e.message==="unsupported"?t("This photo looks different from the supported leaf examples. Try one clear leaf on plain paper. No diagnosis was saved.","यह फ़ोटो समर्थित पत्तियों के नमूनों से अलग है। सादे कागज़ पर एक पत्ते की स्पष्ट फ़ोटो लें। कोई पहचान सहेजी नहीं गई।"):e.message==="contrast"?t("Too little detail. Retake a clear photo of one leaf.","पत्ता साफ़ नहीं दिख रहा है। एक पत्ते की स्पष्ट फ़ोटो दोबारा लें।"):e.message==="size"?t("Choose a photo below 25 megapixels.","25 मेगापिक्सेल से छोटी फ़ोटो चुनें।"):t("Scan failed. Check your connection and try another clear photo.","जाँच विफल रही। कनेक्शन जाँचकर दूसरी साफ़ फ़ोटो चुनें।"))
