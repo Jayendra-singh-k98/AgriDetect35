@@ -47,6 +47,7 @@ Copy-Item ml/outputs/mobile.pt ml/outputs/baseline.pt
 .venv/Scripts/python evaluate_conditions.py datasets/plant.zip --candidate
 # After comparing the validation metrics and robustness results
 Copy-Item ml/outputs/candidate.pt ml/outputs/mobile.pt
+.venv/Scripts/python train_care.py ml/outputs
 .venv/Scripts/python export_web.py
 .venv/Scripts/python verify_inputs.py
 .venv/Scripts/python verify_xai.py datasets/plant.zip
@@ -68,7 +69,7 @@ Run `python export_web.py` with ml/outputs/mobile.pt, then `python verify_xai.py
 
 For the original baseline, on the first five validation filenames per class in sorted order, all 190 maps were nonempty. Maximum absolute difference from independent PyTorch autograd was 0.000036 or less. Original predictions were correct on 189 of 190. Covering the outer 10% on each side with the normalization mean changed 21 predictions and reduced correct classifications to 168. Reducing brightness by 30% changed two predictions. These checks measure sensitivity on a small validation subset. The border may include the leaf. No lesion masks or independent field data were used. Do not infer localization accuracy from gradient agreement.
 
-Reports with low scores, changed labels, mismatched crops or missing maps withhold care suggestions. The guidance module uses fixed rules keyed to predictions. Specific organic-compatible and chemical-control discussions currently cover apple scab, potato and tomato early blight, and squash powdery mildew. These references do not establish local pesticide registrations.
+Reports with low scores, changed labels, mismatched crops or missing maps withhold care suggestions. The guidance module uses fixed rules keyed to predictions. All 26 disease and pest labels have bilingual source-linked management guidance. The 12 healthy labels get monitoring advice. These references do not establish local pesticide registrations.
 
 
 ## Background and lighting evaluation
@@ -92,3 +93,13 @@ Changes count predictions that differ from the same photo before perturbation. T
 The support check compares normalized pooled features to 38 training class centers using maximum cosine similarity. The cutoff is the 0.5th percentile on the training set. It rejected 91 of 17,572 supported validation examples. This check may reject real leaves or accept unrelated objects. It is independent of the class score and edge check.
 
 On the updated model the exported Grad-CAM grid agreed with autograd within 0.000028 across the 190-image check. The API declined three images. All 187 remaining maps were nonempty, with 185 correct predictions. The synthetic blank, checkerboard, gradient, noise and striped inputs were all rejected. On the separate solid-color probe, the screen rejected 18 neutral, 8 brown and 12 light blue composites.
+
+## Scan checks and bilingual care
+
+For every new scan, the browser or FastAPI reruns the same model with the outer edges covered, the estimated background replaced with neutral grey, and brightness adjusted by ±30%. An area outside the accepted mask range leaves the background check unresolved. A changed prediction, unresolved check, missing heatmap, low score or crop mismatch withholds the care plan. The browser also withholds advice for older scans lacking these checks. The original photo stays on the device on public sites.
+
+A second classifier consumes the same 576 MobileNetV3 features. It learns 11 management families from a mapping of the training labels in train_care.py. Ten epochs used 70,295 training examples. On 17,572 validation examples, 17,322 matched their assigned management family. This measures family recognition only. Neither field efficacy nor treatment outcomes were training targets. The two classifiers share features and can make correlated errors.
+
+The selected family must match the predicted disease and each classifier must score at least 0.75. For passing scans, frontend/src/data/care.json supplies the linked English and Hindi practice and chemical guidance for 26 affected classes in model label order. The other 12 classes use monitoring advice. FastAPI returns practice and chemical arrays in English then Hindi for eligible affected scans. No dosage, local registration or cure is inferred. References are educational and local review is necessary.
+
+Run `node frontend/verify-care.cjs` after installing frontend dependencies. On the fixed 190-image API probe, 3 images were rejected and 60 of the remaining 187 were flagged as inconclusive. The 127 remaining predictions passed the checks before any user crop selection.

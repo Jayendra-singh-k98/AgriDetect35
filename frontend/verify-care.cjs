@@ -1,0 +1,72 @@
+// Run with node frontend/verify-care.cjs from the repository root.
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const ts=require('typescript')
+const React=require('react')
+const render=require('react-dom/server').renderToStaticMarkup
+const {pathToFileURL}=require('node:url')
+const meta=require('./public/model.json')
+const options=require('./src/data/care.json')
+const ort=require('./public/ort.wasm.min.js')
+
+function compile(path,imports={}){
+  const source=fs.readFileSync(__dirname+'/src/'+path,'utf8')
+  const js=ts.transpileModule(source,{compilerOptions:{
+    module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022,esModuleInterop:true
+  }}).outputText
+  const out={}
+  Function('exports','require',js)(out,id=>imports[id]||require(id))
+  return out
+}
+
+async function test(){
+  const reliability=await import('./src/lib/reliability.mjs')
+  const {describe}=compile('data/guide.js')
+  assert.equal(Object.keys(options).length,26)
+  assert.equal(meta.classes.length,38)
+  for(const hi of [false,true]){
+    const t=(en,hindi)=>hi?hindi:en
+    const Care=compile('components/results/Care.jsx',{
+      '../common/Providers':{useApp:()=>({t})},'../../data/care.json':options,
+      '../../lib/reliability.mjs':reliability
+    }).default
+    for(const [index,label] of meta.classes.entries()){
+      const scan=describe({index,gradcam:[[1]],edgeChanged:false,lightChanged:false,
+        backgroundChanged:false,score:.92,careAgrees:true},hi)
+      const html=(patch={})=>render(React.createElement(Care,{scan:{...scan,...patch}}))
+      assert.equal(scan.healthy,label.endsWith('healthy'))
+      assert.equal(scan.healthy,meta.families[meta.careRoute[index]]==='monitor')
+      if(!scan.healthy){
+        const entry=options[index]
+        assert(html().includes(entry.source))
+        for(const field of ['practice','chemical']){
+          assert(html().includes(entry[field][+hi]))
+          assert.equal(/[ऀ-ॿ]/.test(entry[field][+hi]),hi)
+        }
+      }else assert(!html().includes('href='))
+      for(const patch of [{score:.7},{cropMismatch:true},{edgeChanged:true},{lightChanged:true},
+        {backgroundChanged:null},{backgroundChanged:true},{careAgrees:false},{careAgrees:undefined},{gradcam:null}]){
+        assert(html(patch).includes(t('Care plan paused','देखभाल योजना रोकी')))
+        assert(!html(patch).includes('href='))
+      }
+    }
+  }
+  const pixels=new Uint8Array(160*160*4).fill(130)
+  for(let y=40;y<120;y++)for(let x=40;x<120;x++)pixels[4*(y*160+x)+1]=200
+  assert.equal(reliability.leafMask(pixels).reduce((s,x)=>s+x),22*22)
+  ort.env.wasm.numThreads=1
+  ort.env.wasm.wasmPaths=pathToFileURL(__dirname+'/public/').href
+  const session=await ort.InferenceSession.create(new Uint8Array(fs.readFileSync(__dirname+'/public/leaf.onnx')),{executionProviders:['wasm']})
+  let calls=0
+  await reliability.checkConditions(pixels,async input=>{
+    const result=await session.run({leaf:new ort.Tensor('float32',input,[1,3,160,160])})
+    assert.deepEqual(result.gradcam.dims,[1,5,5])
+    assert.equal(result.management.data.length,11)
+    assert(Math.abs(result.management.data.reduce((a,b)=>a+b)-1)<.00001)
+    calls++
+    return false
+  })
+  assert.equal(calls,3)
+  console.log('76 translated cases, 684 abstention cases and WASM checks passed')
+}
+test().catch(error=>{console.error(error);process.exitCode=1})

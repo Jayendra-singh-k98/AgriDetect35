@@ -1,4 +1,5 @@
 "use client";
+import {inconclusive} from "../../lib/reliability.mjs";
 import HeatmapTabs from "./HeatmapTabs";
 import Care from "./Care";
 import Link from "next/link";
@@ -11,12 +12,25 @@ export default function Report(){
   const {t,scans,ready}=useApp()
   const p=scans.find(s=>s.id===id)
   if(!p)return <AppShell>{ready?t("Report unavailable in this browser.","इस ब्राउज़र में रिपोर्ट उपलब्ध नहीं है।"):"…"} <Link href="/detect" className={btn}>{t("New scan","नई जाँच")}</Link></AppShell>
-  const uncertain=p.cropMismatch||p.score<.75||p.edgeChanged||!p.gradcam?.flat().some(v=>v>0)
+  const uncertain=inconclusive(p)
   return <AppShell>
     <H1>{t("Detection result","जाँच का परिणाम")}</H1>
     {uncertain&&<p role="alert" className="mb-4 rounded-xl bg-amber-100 p-4 text-amber-950">{t("Inconclusive scan. The match below is tentative. Retake the photo before using this result.","नतीजा अनिश्चित है। नीचे केवल संभावित पहचान है। इस नतीजे के उपयोग से पहले दोबारा फ़ोटो लें।")}</p>}
     {p.cropMismatch&&<p role="alert" className="mb-4 rounded-xl bg-amber-100 p-4 text-amber-950">{t("The predicted crop differs from your selection. Disregard this diagnosis and check with a local expert.","अनुमानित फसल आपके चयन से अलग है। इस पहचान पर भरोसा न करें और स्थानीय विशेषज्ञ से जाँच कराएँ।")}</p>}
     <Card className="mb-5"><HeatmapTabs scan={p}/></Card>
+    <Card className="mb-5">
+      <h2 className="text-lg font-semibold">{t("Reliability checks","भरोसे की जाँच")}</h2>
+      {p.lightChanged===undefined?<p>{t("Scan again to run the new checks.","नई जाँच के लिए फिर फ़ोटो लें।")}</p>:<>
+        <ul className="my-3 grid gap-3 sm:grid-cols-3">
+          {[[t("Background replacement","पृष्ठभूमि बदलने पर"),p.backgroundChanged],
+            [t("Brightness ±30%","रोशनी ±30%"),p.lightChanged],
+            [t("Covered edges","किनारे ढकने पर"),p.edgeChanged]].map(([label,value])=>
+            <li className="rounded-xl border p-3" key={label}><strong>{label}</strong>
+              <p>{value==null?t("Leaf could not be isolated","पत्ता अलग नहीं हो पाया"):value?t("Match changed","पहचान बदली"):t("Same match","पहचान वही रही")}</p></li>)}
+        </ul>
+        <p>{p.careAgrees?t("The management model agrees with this category.","प्रबंधन मॉडल भी इसी श्रेणी का संकेत देता है।"):t("The management category is uncertain. Check with a crop expert.","प्रबंधन श्रेणी अनिश्चित है। कृषि विशेषज्ञ से जाँच कराएँ।")}</p>
+      </>}
+    </Card>
     <div className="grid gap-4 lg:grid-cols-2">
       <Card>
         <h2 className="text-xl font-semibold">{p.crop} · {p.disease}</h2>

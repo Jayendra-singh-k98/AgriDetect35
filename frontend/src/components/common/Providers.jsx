@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {inconclusive} from "../../lib/reliability.mjs";
 import {describe} from "../../data/guide";
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
@@ -27,7 +28,7 @@ export default function Providers({ children }) {
   }
   const save=record=>update([record,...records].slice(0,50))
   const clear=()=>update([])
-  const scans=records.map(r=>describe(r,hi))
+  const scans=records.map(r=>({...describe(r,hi),uncertain:inconclusive(r)}))
   const [theme, setTheme] = useState("light");
   const [toasts, setToasts] = useState([]);
   useEffect(() => { setTheme(localStorage.getItem("theme") || "light"); }, []);

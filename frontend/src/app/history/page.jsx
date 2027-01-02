@@ -27,7 +27,7 @@ function Records({scans,t,hi,clear}){
       <Card className="overflow-x-auto">
         {rows.length === 0 ? <p className="py-8 text-center">{t("No predictions match. Clear the filters or analyze a new image.","रिपोर्ट नहीं मिली। फ़िल्टर हटाएँ या नई जाँच करें।")}</p> : (
           <table className="w-full text-left text-sm"><thead><tr className="text-green-700"><th className="p-2">{t("Image","फ़ोटो")}</th><th>{t("Crop","फसल")}</th><th>{t("Disease","रोग")}</th><th>{t("Confidence","मॉडल स्कोर")}</th><th>{t("Date","तारीख")}</th><th /></tr></thead>
-            <tbody>{rows.map((p) => <tr key={p.id} className="border-t border-green-100"><td className="p-2"><LeafArt src={p.thumb} className="h-10 w-10 rounded-lg" /></td><td>{p.crop}</td><td>{p.disease}</td><td>{p.confidence}%</td><td>{new Date(p.date).toLocaleDateString(hi?"hi-IN":"en-IN")}</td><td><Link href={`/results/report/?id=${p.id}`} className="font-medium underline">{t("View details","विवरण देखें")}</Link></td></tr>)}</tbody></table>
+            <tbody>{rows.map((p) => <tr key={p.id} className="border-t border-green-100"><td className="p-2"><LeafArt src={p.thumb} className="h-10 w-10 rounded-lg" /></td><td>{p.crop}</td><td>{p.uncertain?t("Inconclusive","अनिश्चित"):p.disease}</td><td>{p.confidence}%</td><td>{new Date(p.date).toLocaleDateString(hi?"hi-IN":"en-IN")}</td><td><Link href={`/results/report/?id=${p.id}`} className="font-medium underline">{t("View details","विवरण देखें")}</Link></td></tr>)}</tbody></table>
         )}
       </Card>
       {!!scans.length&&<button className="mt-4 underline" onClick={()=>{if(confirm(t("Delete all saved scans?","सभी रिपोर्ट मिटाएँ?")))clear()}}>{t("Clear history","इतिहास मिटाएँ")}</button>}
