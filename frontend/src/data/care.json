@@ -200,29 +200,31 @@
       "मिट्टी के छींटे रोकने के लिए पुआल बिछाएँ। जड़ में सिंचाई करें और पहले पुरानी पत्तियाँ जाँचें।"
     ],
     "chemical": [
-      "Ask whether weather and spread justify a protective early blight fungicide for this crop.",
-      "मौसम और फैलाव के अनुसार इस फसल में अगेती झुलसा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
+      "Mancozeb is an example of a protective fungicide listed by UC IPM. Ask a local expert whether it is registered for this crop and needed before any spray. It cannot restore damaged leaves.",
+      "यूसी आईपीएम में मैंकोज़ेब का उल्लेख सुरक्षात्मक फफूंदनाशक के रूप में है। छिड़काव से पहले स्थानीय विशेषज्ञ से इस फसल पर पंजीकरण और ज़रूरत की पुष्टि कराएँ। क्षतिग्रस्त पत्तियाँ इससे ठीक नहीं होतीं।"
     ],
     "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
     "prevention": [
       "Rotate away from tomatoes and potatoes and clear infected crop debris after harvest.",
       "फसल चक्र में टमाटर और आलू की जगह दूसरे कुल की फसल लगाएँ और कटाई के बाद संक्रमित अवशेष हटाएँ।"
-    ]
+    ],
+    "controlSource": "https://ipm.ucanr.edu/agriculture/potato/early-blight/"
   },
   "21": {
     "practice": [
-      "Keep suspect plant material in place. Seek urgent confirmation and check neighbouring tomato and potato plants.",
-      "संदिग्ध पौध सामग्री न ले जाएँ। तुरंत पुष्टि कराएँ और पास के टमाटर तथा आलू के पौधे जाँचें।"
+      "Keep suspect tubers in place and get urgent local advice. Check for volunteer potato plants and use certified seed potatoes for the next planting.",
+      "संदिग्ध कंद न ले जाएँ और तत्काल स्थानीय सलाह लें। अपने आप उगे आलू के पौधे जाँचें और अगली बुवाई में प्रमाणित बीज आलू लगाएँ।"
     ],
     "chemical": [
-      "Ask urgently about a product registered specifically for late blight. Early blight products may be unsuitable.",
-      "पछेती झुलसा के लिए विशेष रूप से पंजीकृत उत्पाद की तुरंत सलाह लें। अगेती झुलसा की दवा अनुपयुक्त हो सकती है।"
+      "Seek urgent confirmation. UC IPM lists chlorothalonil as a protective fungicide. Local approval and suitability must be checked for this crop. Do not rely on a protective spray to cure infected leaves.",
+      "तुरंत पुष्टि कराएँ। यूसी आईपीएम में क्लोरोथैलोनिल का उल्लेख सुरक्षात्मक फफूंदनाशक के रूप में है। इस फसल के लिए स्थानीय अनुमति और उपयुक्तता जाँचें। संक्रमित पत्तियों को ठीक करने के लिए निवारक छिड़काव पर निर्भर न रहें।"
     ],
     "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
     "prevention": [
       "Use healthy planting material and watch for local late blight alerts during cool, wet weather.",
       "स्वस्थ रोपण सामग्री लें और ठंडे, नम मौसम में पछेती झुलसा की स्थानीय चेतावनियाँ देखें।"
-    ]
+    ],
+    "controlSource": "https://ipm.ucanr.edu/agriculture/potato/late-blight/"
   },
   "25": {
     "practice": [
@@ -271,33 +273,35 @@
   },
   "29": {
     "practice": [
-      "Use straw mulch to reduce soil splash. Water at the base and check older leaves first.",
-      "मिट्टी के छींटे रोकने के लिए पुआल बिछाएँ। जड़ में सिंचाई करें और पहले पुरानी पत्तियाँ जाँचें।"
+      "Use straw mulch and water at the base to reduce soil splash. Ask about a locally approved Bacillus subtilis biofungicide for tomato early blight. Check the specific product for organic certification.",
+      "मिट्टी के छींटे रोकने के लिए पुआल बिछाएँ और जड़ में सिंचाई करें। टमाटर के अगेती झुलसा के लिए स्थानीय रूप से स्वीकृत बैसिलस सबटिलिस जैव फफूंदनाशक की सलाह लें। उत्पाद का जैविक प्रमाणन जाँचें।"
     ],
     "chemical": [
-      "Ask whether weather and spread justify a protective early blight fungicide for this crop.",
-      "मौसम और फैलाव के अनुसार इस फसल में अगेती झुलसा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
+      "Mancozeb is an example of a protective fungicide listed by UC IPM. Ask a local expert whether it is registered for this crop and needed before any spray. It cannot restore damaged leaves.",
+      "यूसी आईपीएम में मैंकोज़ेब का उल्लेख सुरक्षात्मक फफूंदनाशक के रूप में है। छिड़काव से पहले स्थानीय विशेषज्ञ से इस फसल पर पंजीकरण और ज़रूरत की पुष्टि कराएँ। क्षतिग्रस्त पत्तियाँ इससे ठीक नहीं होतीं।"
     ],
     "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
     "prevention": [
       "Rotate away from tomatoes and potatoes and clear infected crop debris after harvest.",
       "फसल चक्र में टमाटर और आलू की जगह दूसरे कुल की फसल लगाएँ और कटाई के बाद संक्रमित अवशेष हटाएँ।"
-    ]
+    ],
+    "controlSource": "https://ipm.ucanr.edu/agriculture/tomato/early-blight/"
   },
   "30": {
     "practice": [
-      "Keep suspect plant material in place. Seek urgent confirmation and check neighbouring tomato and potato plants.",
-      "संदिग्ध पौध सामग्री न ले जाएँ। तुरंत पुष्टि कराएँ और पास के टमाटर तथा आलू के पौधे जाँचें।"
+      "Avoid overhead sprinklers. Check nearby tomatoes and potatoes and seek urgent confirmation before moving plants.",
+      "ऊपर से फव्वारे से सिंचाई न करें। पास के टमाटर और आलू जाँचें और पौधे ले जाने से पहले तुरंत पुष्टि कराएँ।"
     ],
     "chemical": [
-      "Ask urgently about a product registered specifically for late blight. Early blight products may be unsuitable.",
-      "पछेती झुलसा के लिए विशेष रूप से पंजीकृत उत्पाद की तुरंत सलाह लें। अगेती झुलसा की दवा अनुपयुक्त हो सकती है।"
+      "Seek urgent confirmation. UC IPM lists chlorothalonil as a protective fungicide. Local approval and suitability must be checked for this crop. Do not rely on a protective spray to cure infected leaves.",
+      "तुरंत पुष्टि कराएँ। यूसी आईपीएम में क्लोरोथैलोनिल का उल्लेख सुरक्षात्मक फफूंदनाशक के रूप में है। इस फसल के लिए स्थानीय अनुमति और उपयुक्तता जाँचें। संक्रमित पत्तियों को ठीक करने के लिए निवारक छिड़काव पर निर्भर न रहें।"
     ],
     "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
     "prevention": [
       "Use healthy planting material and watch for local late blight alerts during cool, wet weather.",
       "स्वस्थ रोपण सामग्री लें और ठंडे, नम मौसम में पछेती झुलसा की स्थानीय चेतावनियाँ देखें।"
-    ]
+    ],
+    "controlSource": "https://ipm.ucanr.edu/agriculture/tomato/late-blight/"
   },
   "31": {
     "practice": [

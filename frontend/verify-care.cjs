@@ -50,7 +50,7 @@ async function test(){
     for(const heading of [t('Possible cause','संभावित कारण'),t('Predicted disease','अनुमानित रोग'),t('Symptoms and explanation','लक्षण और स्पष्टीकरण'),t('Visual explanation','दृश्य स्पष्टीकरण'),t('Organic and non-chemical treatment','जैविक और गैर-रासायनिक उपचार'),t('Chemical treatment and limits','रासायनिक उपचार और सीमाएँ'),t('Preventive measures','रोकथाम के उपाय'),t('Prediction reliability warnings','अनुमान की विश्वसनीयता से जुड़ी चेतावनियाँ')])assert(html.includes(heading),heading)
     assert.equal(html.split('<canvas').length,2)
     const points=require('./src/data/example.json').focusPoints
-    assert(points.length>0 && points.length<=5)
+    assert(points.length>5 && points.length<=15)
     assert.equal(html.split('<circle').length-1,points.length*2)
     assert(html.includes(t('Focus dots','प्रभाव के बिंदु')))
     assert(html.includes('PlantVillage')&&html.includes(Math.round(require('./src/data/example.json').score*1000)/10+'%'))
@@ -70,6 +70,9 @@ async function test(){
       if(!scan.healthy){
         const entry=options[index]
         assert(html().includes(entry.source))
+        const library=render(React.createElement(Care,{scan:{...scan,score:0},reference:true}))
+        assert(library.includes(entry.source))
+        if(entry.controlSource)assert(library.includes(entry.controlSource))
         for(const field of ['practice','chemical','prevention']){
           assert(html().includes(entry[field][+hi]))
           assert.equal(/[ऀ-ॿ]/.test(entry[field][+hi]),hi)

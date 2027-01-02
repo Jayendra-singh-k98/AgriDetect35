@@ -35,12 +35,12 @@ export default function HeatmapTabs({scan}) {
           <img src={thumb} alt={i===0?crop:i===2?labels[2]:""} className={"block w-full "+(i===1?"invisible":"")}/>
           {i===1&&<MapLayer grid={gradcam}/>}
           {i===2&&points.map(({x,y},k)=><svg key={k} aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
-            style={{left:x*100+"%",top:y*100+"%",width:k===0?"clamp(12px,6%,21px)":"clamp(10px,5%,17px)"}}>
+            style={{left:x*100+"%",top:y*100+"%",width:k===0?"clamp(8px,5%,17px)":"clamp(6px,3.6%,12px)"}}>
             <circle cx="10" cy="10" r="9" fill="#101820" opacity=".8"/>
             <circle cx="10" cy="10" r="7" stroke="#fff" strokeWidth="2" fill={k===0?"#e11d48":"#f59e0b"}/>
           </svg>)}
         </div>
-        <figcaption className="mt-2 text-center font-medium">{label}</figcaption>
+        <figcaption className="mt-2 text-center font-medium">{label}{i===2&&<span className="ml-2 inline-block rounded-full bg-green-100 px-2 text-sm font-bold text-green-950">{points.length}</span>}</figcaption>
       </figure>)}
     </div>
     {valid ? <>
@@ -49,7 +49,7 @@ export default function HeatmapTabs({scan}) {
       <div className="flex items-center gap-3 text-sm">
         {t("Less influence","कम असर")}<span className="h-3 flex-1 rounded-full" style={{background:"linear-gradient(90deg,#1e296e,#0d94ad,#fbd546,#dc2626)"}}/>{t("More influence","अधिक असर")}
       </div>
-      <p>{t("The middle image shows Grad-CAM. Each dot marks the centre of a small patch where covering the leaf weakened the model’s prediction. Amber dots show other influential patches. Dots can fall on healthy tissue and cannot confirm disease spots.","बीच में ग्रैड-कैम है। बिंदु उस छोटे हिस्से का केंद्र दिखाता है जिसे ढकने पर अनुमान कमज़ोर हुआ। पीले बिंदु अन्य असरदार हिस्से दिखाते हैं। बिंदु स्वस्थ हिस्से पर भी हो सकते हैं और रोग की पुष्टि नहीं करते।")}</p>
+      <p>{t("The middle image shows Grad-CAM. Each dot marks the centre of a small patch where covering the leaf weakened the model’s prediction. Amber dots show other influential patches. A region can have up to five dots, with up to 15 per image. Dots can fall on healthy tissue and cannot confirm disease spots.","बीच में ग्रैड-कैम है। बिंदु उस छोटे हिस्से का केंद्र दिखाता है जिसे ढकने पर अनुमान कमज़ोर हुआ। पीले बिंदु अन्य असरदार हिस्से दिखाते हैं। एक हिस्से में अधिकतम 5 और पूरी फ़ोटो में अधिकतम 15 बिंदु दिख सकते हैं। बिंदु स्वस्थ हिस्से पर भी हो सकते हैं और रोग की पुष्टि नहीं करते।")}</p>
     </> : <p>{t("No usable heatmap for this scan. Try a new photo.","इस जाँच का उपयोगी नक्शा उपलब्ध नहीं है। नई फ़ोटो लें।")}</p>}
     {typeof edgeChanged==="boolean"&&<p role="status" className={edgeChanged?"rounded-xl bg-amber-100 p-3 text-amber-950":"text-sm"}>
       {edgeChanged?t("The prediction changed when we covered the outer 10% on each side. Retake with the whole leaf centered before acting.","चारों ओर से 10% किनारा छिपाने पर अनुमान बदल गया। कोई कदम उठाने से पहले पूरा पत्ता बीच में रखकर फिर फ़ोटो लें।"):t("Covering the outer 10% on each side kept the same prediction. The model may still be wrong.","चारों ओर से 10% किनारा छिपाने पर भी अनुमान वही रहा। फिर भी अनुमान गलत हो सकता है।")}

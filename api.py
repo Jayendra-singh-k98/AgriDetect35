@@ -72,6 +72,7 @@ class Guidance(BaseModel):
     chemical: list[str]
     prevention: list[str]
     source: str
+    controlSource: str | None = None
 
 
 class FocusPoint(BaseModel):
@@ -99,7 +100,7 @@ class Prediction(BaseModel):
     modelIntegrity: str
 
 
-@app.post("/api/predict", response_model=Prediction)
+@app.post("/api/predict", response_model=Prediction, response_model_exclude_unset=True)
 def predict(file: UploadFile, expected: str | None = Form(None, description="Optional English crop name from /api/health")):
     """Return a class score, Grad-CAM grid, sensitivity checks and eligible care guidance."""
     if expected and expected not in ranges:
@@ -150,7 +151,7 @@ def predict(file: UploadFile, expected: str | None = Form(None, description="Opt
         edge = bool(other.argmax() != winner)
         mismatch = bool(expected and winner not in ranges[expected])
         uncertain = mismatch or score < .75 or edge or cam.max() <= 0 or lighting or background is not False or not agrees
-        points = focus_points(tensor, cam[0], mask, pixels, winner, scores[winner], session)
+        points = focus_points(tensor, cam[0], mask, pixels, winner, scores, session)
         return {"focusPoints":points, "modelIntegrity":meta["integrity"],"cropMismatch":mismatch,"label": classes[winner], "score": score, "uncertain": bool(uncertain),
                 "gradcam": cam[0].tolist(), "edgeChanged": edge,
                 "lightChanged":lighting, "backgroundChanged":background, "careAgrees":bool(agrees),

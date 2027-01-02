@@ -66,7 +66,9 @@ export default function Report(){
       </Card>
     </section>
     <section id="visual" className="scroll-mt-24"><Card className="mb-5"><HeatmapTabs scan={p}/></Card></section>
-    <Card className="mb-5"><Care scan={p}/></Card>
+    <Card className="mb-5"><Care scan={p}/>
+      <Link className="mt-4 inline-block font-semibold underline print:hidden" href="/explainability/#treatments">{t("Browse the treatment guide for confirmed conditions","पुष्ट रोगों के लिए उपचार मार्गदर्शिका देखें")}</Link>
+    </Card>
     <Card className="mb-5">
       <h2 id="reliability" className="scroll-mt-24 text-lg font-semibold">{t("Prediction reliability warnings","अनुमान की विश्वसनीयता से जुड़ी चेतावनियाँ")}</h2>
       <p className="mt-2">{t("Even a high model score can be wrong. Confirm the crop and symptoms with a local expert before treatment.","अधिक स्कोर पर भी अनुमान गलत हो सकता है। उपचार से पहले स्थानीय विशेषज्ञ से फसल और लक्षणों की पुष्टि कराएँ।")}</p>
