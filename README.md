@@ -26,6 +26,6 @@ Open http://127.0.0.1:8052/. The ONNX model is included. No training data is nee
 
 ## Validation and limitations
 
-Before screening unusual inputs, the background-augmented model correctly classified 17,333 of 17,572 validation images. Field accuracy is unknown. Use one clear leaf from a supported crop. Other objects can receive misleading scores. Seek local expert confirmation before treatment.
+Before screening unusual inputs, the background-augmented model correctly classified 17,340 of 17,572 validation images. Field accuracy is unknown. Use one clear leaf from a supported crop. Other objects can receive misleading scores. Seek local expert confirmation before treatment.
 
 See [training, deployment and route guide](docs/MobileNetV3.md) and [validation metrics](ml/outputs/mobile_metrics.json).

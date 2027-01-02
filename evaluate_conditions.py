@@ -67,6 +67,8 @@ if __name__=='__main__':
     metrics = {'baseline':evaluate('baseline.pt')}
     if '--candidate' in sys.argv:
         metrics['candidate'] = evaluate('candidate.pt')
+    if '--refined' in sys.argv:
+        metrics['refined'] = evaluate('refined.pt')
     if (OUT/'support.pt').exists():
         x,_,ok,_ = torch.load(cache,weights_only=True)
         data = torch.load(OUT/'support.pt',weights_only=True)

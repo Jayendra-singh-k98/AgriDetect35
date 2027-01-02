@@ -81,6 +81,47 @@
       "changes": 8
     }
   },
+  "refined": {
+    "usable_masks": 335,
+    "tested": 380,
+    "mask_area_median": 0.6331250071525574,
+    "original": {
+      "n": 380,
+      "original_correct": 373,
+      "correct": 373,
+      "changes": 0
+    },
+    "neutral": {
+      "n": 335,
+      "original_correct": 328,
+      "correct": 298,
+      "changes": 36
+    },
+    "dark_soil": {
+      "n": 335,
+      "original_correct": 328,
+      "correct": 298,
+      "changes": 35
+    },
+    "sky": {
+      "n": 335,
+      "original_correct": 328,
+      "correct": 310,
+      "changes": 28
+    },
+    "dim": {
+      "n": 380,
+      "original_correct": 373,
+      "correct": 370,
+      "changes": 7
+    },
+    "bright": {
+      "n": 380,
+      "original_correct": 373,
+      "correct": 373,
+      "changes": 8
+    }
+  },
   "rejected": {
     "original": 1,
     "neutral": 18,
