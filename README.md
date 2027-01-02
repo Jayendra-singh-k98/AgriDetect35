@@ -4,6 +4,12 @@ English and Hindi crop health reports using MobileNetV3-Small, Next.js and FastA
 
 This standalone deployment repository retains the original college project commit history and author credits. The deployment branch is main. The original team repository is not a deployment source for this copy.
 
+## Public access
+
+[Open AgriDetect](https://agridetect35.vercel.app/) · [Render mirror](https://agridetect35.onrender.com/) · [FastAPI documentation](https://agridetect35-api.onrender.com/docs)
+
+The public sites run predictions in the browser. FastAPI serves the model, with a bundled copy available if the service is asleep. Photos stay on the device. Scan history is specific to each browser and site.
+
 ## Run locally
 
 Use Python 3.12 and Node.js 22. From the project root in PowerShell, run

@@ -1,7 +1,7 @@
 {
   "framework": null,
-  "installCommand": "npm ci --prefix frontend",
-  "buildCommand": "npm run build --prefix frontend",
-  "outputDirectory": "frontend/out",
+  "installCommand": "if [ -f frontend/package-lock.json ]; then cd frontend; fi && npm ci",
+  "buildCommand": "if [ -f frontend/package.json ]; then npm run build --prefix frontend && cp -R frontend/out out; else npm run build; fi",
+  "outputDirectory": "out",
   "trailingSlash": true
 }

@@ -40,6 +40,7 @@ async def limit_upload(request: Request, call_next):
 
 app.add_middleware(CORSMiddleware,
     allow_origins=["https://agridetect35.onrender.com",
+                   "https://agridetect35.vercel.app",
                    "http://localhost:8052",
                    "http://localhost:3000", "http://127.0.0.1:3000"],
     allow_methods=["GET","POST"], allow_headers=["Content-Type"])
