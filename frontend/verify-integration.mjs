@@ -25,6 +25,11 @@ for(const {result,pixels,index} of cases){
   assert.equal(meta.classes[scan.id],result.label)
   assert(Math.abs(scan.score-result.score)<.001)
   scan.gradcam.flat().forEach((v,i)=>assert(Math.abs(v-result.gradcam.flat()[i])<.001))
+  assert.equal(scan.focusPoints.length,result.focusPoints.length)
+  for(const [i,p] of scan.focusPoints.entries()){
+    const q=result.focusPoints[i]
+    assert(p.x===q.x&&p.y===q.y&&p.drop>0&&Math.abs(p.drop-q.drop)<.001)
+  }
   for(const key of ['lightChanged','edgeChanged','backgroundChanged','careAgrees'])assert.equal(scan[key],result[key])
   const [,,,start,end]=crops.find(c=>index>=c[3]&&index<=c[4])
   scan.cropMismatch=scan.id<start||scan.id>end

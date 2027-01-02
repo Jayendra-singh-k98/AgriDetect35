@@ -52,9 +52,9 @@ async function predict({img,file,expected,local}){
   const res=await fetch('/api/predict',{method:'POST',body:data})
   if(res.status===422)throw Error("unsupported")
   if(!res.ok)throw Error()
-  const {label,modelIntegrity,cropMismatch,score,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await res.json()
+  const {label,modelIntegrity,cropMismatch,score,gradcam,focusPoints,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await res.json()
   if(modelIntegrity!==local.integrity)throw Error("Model updated. Reload the page.")
-  return {engine:"api",cropMismatch,id:localAPI.classes.indexOf(label),score,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}
+  return {engine:"api",cropMismatch,id:localAPI.classes.indexOf(label),score,gradcam,focusPoints,edgeChanged,lightChanged,backgroundChanged,careAgrees}
  }
  if(!session||session.integrity!==local.integrity){
   if(!window.ort)await new Promise((resolve,reject)=>{
@@ -77,12 +77,12 @@ export async function analyzeLeaf(file,url,expected){
  await img.decode()
  if(img.width*img.height>25000000)throw new Error("size")
  const local=await (await fetch('/model.json',{cache:"no-cache"})).json()
- const {id:index,cropMismatch=false,score,engine,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await predict({img,file,expected,local})
+ const {id:index,cropMismatch=false,score,engine,gradcam,focusPoints,edgeChanged,lightChanged,backgroundChanged,careAgrees}=await predict({img,file,expected,local})
  if(index<0||index>=38||!Number.isFinite(score))throw new Error("Invalid result")
  const canvas=document.createElement("canvas")
  const ratio=Math.min(1,300/Math.max(img.width,img.height))
  canvas.width=Math.max(1,Math.round(img.width*ratio))
  canvas.height=Math.max(1,Math.round(img.height*ratio))
  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height)
- return {id:String(Date.now()),index,cropMismatch,modelIntegrity:local.integrity,score,engine,gradcam,edgeChanged,lightChanged,backgroundChanged,careAgrees,date:new Date().toISOString(),thumb:canvas.toDataURL("image/jpeg",.75)}
+ return {id:String(Date.now()),index,cropMismatch,modelIntegrity:local.integrity,score,engine,gradcam,focusPoints,edgeChanged,lightChanged,backgroundChanged,careAgrees,date:new Date().toISOString(),thumb:canvas.toDataURL("image/jpeg",.75)}
 }

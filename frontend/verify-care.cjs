@@ -48,11 +48,17 @@ async function test(){
     assert(html.includes(t('Print / Save PDF','प्रिंट / PDF सहेजें')))
     assert(html.includes(options[29].source))
     for(const heading of [t('Possible cause','संभावित कारण'),t('Predicted disease','अनुमानित रोग'),t('Symptoms and explanation','लक्षण और स्पष्टीकरण'),t('Visual explanation','दृश्य स्पष्टीकरण'),t('Organic and non-chemical treatment','जैविक और गैर-रासायनिक उपचार'),t('Chemical treatment and limits','रासायनिक उपचार और सीमाएँ'),t('Preventive measures','रोकथाम के उपाय'),t('Prediction reliability warnings','अनुमान की विश्वसनीयता से जुड़ी चेतावनियाँ')])assert(html.includes(heading),heading)
-    assert.equal(html.split('<canvas').length,3)
-    assert(html.includes('PlantVillage')&&html.includes('96%'))
+    assert.equal(html.split('<canvas').length,2)
+    const points=require('./src/data/example.json').focusPoints
+    assert(points.length>0 && points.length<=5)
+    assert.equal(html.split('<circle').length-1,points.length*2)
+    assert(html.includes(t('Focus dots','प्रभाव के बिंदु')))
+    assert(html.includes('PlantVillage')&&html.includes(Math.round(require('./src/data/example.json').score*1000)/10+'%'))
     selectedId='saved'
     assert(full().includes('95%')&&!full().includes('PlantVillage'))
+    reportScan.focusPoints=points
     reportScan.cropMismatch=true
+    assert(!full().includes("<circle"))
     assert(!full().includes(options[29].source))
     assert(full().includes(t("Inconclusive scan","नतीजा अनिश्चित")))
     for(const [index,label] of meta.classes.entries()){

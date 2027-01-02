@@ -1,3 +1,4 @@
+import {focusPoints} from './focus.mjs'
 import {checkConditions} from "./reliability.mjs"
 
 export async function inferPixels(pixels,local,runtime,Tensor){
@@ -24,5 +25,9 @@ export async function inferPixels(pixels,local,runtime,Tensor){
    return out.scores.data.indexOf(Math.max(...out.scores.data))!==winner
  })
  const grid=Array.from({length:5},(_,y)=>Array.from(gradcam.data.slice(y*5,y*5+5)))
- return {engine:"browser",edgeChanged,careAgrees,...checks,gradcam:grid,id:winner,score:1/scores.data.reduce((sum,v)=>sum+Math.exp(v-max),0)}
+ const points=await focusPoints(x,pixels,grid,max,async patch=>{
+   const out=await runtime.run({leaf:new Tensor('float32',patch,[1,3,size,size])},['scores'])
+   return out.scores.data[winner]
+ })
+ return {engine:"browser",focusPoints:points,edgeChanged,careAgrees,...checks,gradcam:grid,id:winner,score:1/scores.data.reduce((sum,v)=>sum+Math.exp(v-max),0)}
 }

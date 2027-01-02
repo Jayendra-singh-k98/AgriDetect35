@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from threading import Lock
 
+from focus import focus_points
 from segmentation import leaf_mask, composite
 import numpy as np
 import onnxruntime as ort
@@ -73,7 +74,15 @@ class Guidance(BaseModel):
     source: str
 
 
+class FocusPoint(BaseModel):
+    x: float
+    y: float
+    drop: float
+    strength: float
+
+
 class Prediction(BaseModel):
+    focusPoints: list[FocusPoint]
     label: str
     score: float
     uncertain: bool
@@ -141,7 +150,8 @@ def predict(file: UploadFile, expected: str | None = Form(None, description="Opt
         edge = bool(other.argmax() != winner)
         mismatch = bool(expected and winner not in ranges[expected])
         uncertain = mismatch or score < .75 or edge or cam.max() <= 0 or lighting or background is not False or not agrees
-        return {"modelIntegrity":meta["integrity"],"cropMismatch":mismatch,"label": classes[winner], "score": score, "uncertain": bool(uncertain),
+        points = focus_points(tensor, cam[0], mask, pixels, winner, scores[winner], session)
+        return {"focusPoints":points, "modelIntegrity":meta["integrity"],"cropMismatch":mismatch,"label": classes[winner], "score": score, "uncertain": bool(uncertain),
                 "gradcam": cam[0].tolist(), "edgeChanged": edge,
                 "lightChanged":lighting, "backgroundChanged":background, "careAgrees":bool(agrees),
                 "managementFamily":meta['families'][family],

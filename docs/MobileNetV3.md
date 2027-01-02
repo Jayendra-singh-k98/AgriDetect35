@@ -44,9 +44,10 @@ On a new machine, install Python 3.12, create a virtual environment, install req
 Copy-Item ml/outputs/mobile.pt ml/outputs/baseline.pt
 .venv/Scripts/python fit_support.py ml/outputs
 .venv/Scripts/python train_background.py datasets/plant.zip ml/outputs
-.venv/Scripts/python evaluate_conditions.py datasets/plant.zip --candidate
+.venv/Scripts/python refine_mobile.py ml/outputs
+.venv/Scripts/python evaluate_conditions.py datasets/plant.zip --candidate --refined
 # After comparing the validation metrics and robustness results
-Copy-Item ml/outputs/candidate.pt ml/outputs/mobile.pt
+Copy-Item ml/outputs/refined.pt ml/outputs/mobile.pt
 .venv/Scripts/python train_care.py ml/outputs
 .venv/Scripts/python export_web.py
 .venv/Scripts/python verify_inputs.py
@@ -92,7 +93,7 @@ Changes count predictions that differ from the same photo before perturbation. T
 
 The support check compares normalized pooled features to 38 training class centers using maximum cosine similarity. The cutoff is the 0.5th percentile on the training set. It rejected 91 of 17,572 supported validation examples. This check may reject real leaves or accept unrelated objects. It is independent of the class score and edge check.
 
-On the updated model the exported Grad-CAM grid agreed with autograd within 0.000028 across the 190-image check. The API declined three images. All 187 remaining maps were nonempty, with 185 correct predictions. The synthetic blank, checkerboard, gradient, noise and striped inputs were all rejected. On the separate solid-color probe, the screen rejected 18 neutral, 8 brown and 12 light blue composites.
+On the first background-augmented model the exported Grad-CAM grid agreed with autograd within 0.000028 across the 190-image check. The API declined three images. All 187 remaining maps were nonempty, with 185 correct predictions. The synthetic blank, checkerboard, gradient, noise and striped inputs were all rejected. On the separate solid-color probe, the screen rejected 18 neutral, 8 brown and 12 light blue composites.
 
 ## Scan checks and bilingual care
 
@@ -102,7 +103,7 @@ A second classifier consumes the same 576 MobileNetV3 features. It learns 11 man
 
 The selected family must match the predicted disease and each classifier must score at least 0.75. For passing scans, frontend/src/data/care.json supplies the linked English and Hindi practice and chemical guidance for 26 affected classes in model label order. The other 12 classes use monitoring advice. FastAPI returns practice and chemical arrays in English then Hindi for eligible affected scans. No dosage, local registration or cure is inferred. References are educational and local review is necessary.
 
-Run `node frontend/verify-care.cjs` after installing frontend dependencies. On the fixed 190-image API probe, 3 images were rejected and 60 of the remaining 187 were flagged as inconclusive. The 127 remaining predictions passed the checks before any user crop selection.
+Run `node frontend/verify-care.cjs` after installing frontend dependencies. On the first background-augmented model’s 190-image API probe, 3 images were rejected and 60 of the remaining 187 were flagged as inconclusive. The 127 remaining predictions passed the checks before any user crop selection.
 
 ## Deployment and integration
 
@@ -115,3 +116,20 @@ Scans are stored in the browser under the site origin. Reopen a report in Histor
 ## Example report
 
 The public route /results/report/?id=example renders a stored FastAPI result for a PlantVillage validation photograph (Tomato___Early_blight, 0012b9d2-2130-4a06-a834-b1f3af34f57e___RS_Erly.B 8389.JPG) from the [training archive](https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset). This example has a fixed score and Grad-CAM grid, is labelled separately and is never written to device history. The real scan route resolves its own ID from the same browser. Recreate the example with the new export if changing models.
+
+## Refined classifier and focus dots
+
+The new head starts from candidate.pt and reuses the frozen MobileNetV3-Small features. It adds random fractions of training background feature changes to clean features, weights the three potato classes by 1.65 and penalizes disagreement between clean and replaced versions. Epoch 5 of 12 was selected using the same validation split. See ml/outputs/refinement.json and ml/outputs/conditions.json.
+
+| Check | Previous | Refined |
+|---|---:|---:|
+| Original correct | 17333/17572 | 17340/17572 |
+| Potato correct | 1418/1426 | 1418/1426 |
+| Striped background correct | 523/836 | 542/836 |
+| Label changes over three solid backgrounds | 120/1005 | 99/1005 |
+| Dimmed correct | 371/380 | 370/380 |
+| Brightened correct | 374/380 | 373/380 |
+
+In the 190-image check, 3 were rejected, 55 were uncertain and 185 of the 187 accepted top labels matched. Maximum absolute difference between exported Grad-CAM and autograd was below 0.000029. These validation measurements are for model selection. Field performance and spot localization require separate labelled data.
+
+The middle image uses the true 5 × 5 last-layer Grad-CAM. The third uses the unshaded photo with up to five point markers. In the four strongest cells above the activation cutoff, test 16 × 16 subpatches at 160 × 160 input resolution. Skip centres outside the estimated leaf and near-neutral background pixels. Replace each tested patch with the training normalization mean. Keep positive logit drops above 0.05, ranked by drop times Grad-CAM activation. Suppress nearby points and strengths below a quarter of the maximum. Coordinates in focusPoints are fractions from the left and top. These are approximate centres of supportive patches and can include healthy tissue. No manual lesion boundaries were available. Old scans need rescanning for these checks.
