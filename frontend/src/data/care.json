@@ -8,7 +8,11 @@
       "If scab recurs, ask about protecting emerging apple leaves with a registered fungicide.",
       "स्कैब बार-बार हो तो नई पत्तियों की सुरक्षा के लिए पंजीकृत फफूंदनाशक की सलाह लें।"
     ],
-    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/apple-scab"
+    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/apple-scab",
+    "prevention": [
+      "Check new growth regularly and choose resistant varieties when replanting.",
+      "नई बढ़वार नियमित देखें और दोबारा रोपाई में रोग प्रतिरोधी किस्में चुनें।"
+    ]
   },
   "1": {
     "practice": [
@@ -19,7 +23,11 @@
       "Ask whether fruit protection is needed alongside orchard sanitation. Sprays cannot restore rotten fruit.",
       "बाग की सफाई के साथ फल बचाने के लिए फफूंदनाशक की ज़रूरत पूछें। सड़े फल ठीक नहीं होंगे।"
     ],
-    "source": "https://apples.extension.org/black-rot-of-apple/"
+    "source": "https://apples.extension.org/black-rot-of-apple/",
+    "prevention": [
+      "Check new growth regularly and choose resistant varieties when replanting.",
+      "नई बढ़वार नियमित देखें और दोबारा रोपाई में रोग प्रतिरोधी किस्में चुनें।"
+    ]
   },
   "2": {
     "practice": [
@@ -30,7 +38,11 @@
       "Light infections often need no spray. Discuss preventive fungicides only for recurring damage.",
       "हल्के संक्रमण में अक्सर छिड़काव ज़रूरी नहीं होता। बार-बार नुकसान पर ही निवारक फफूंदनाशक की सलाह लें।"
     ],
-    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/cedar-apple-rust"
+    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/cedar-apple-rust",
+    "prevention": [
+      "Check new growth regularly and choose resistant varieties when replanting.",
+      "नई बढ़वार नियमित देखें और दोबारा रोपाई में रोग प्रतिरोधी किस्में चुनें।"
+    ]
   },
   "5": {
     "practice": [
@@ -41,7 +53,11 @@
       "Ask about powdery mildew protection for susceptible fruit and shoots. Check harvest limits first.",
       "संवेदनशील फल और टहनियों को चूर्णिल आसिता से बचाने के लिए फफूंदनाशक पर सलाह लें। तुड़ाई का अंतराल जाँचें।"
     ],
-    "source": "https://ipm.ucanr.edu/agriculture/cherry/powdery-mildew/"
+    "source": "https://ipm.ucanr.edu/agriculture/cherry/powdery-mildew/",
+    "prevention": [
+      "Check young leaves for white patches and keep the canopy open for airflow.",
+      "नई पत्तियों पर सफेद चकत्ते देखें और हवा के लिए पौधों में जगह रखें।"
+    ]
   },
   "7": {
     "practice": [
@@ -52,7 +68,11 @@
       "Ask about a foliar fungicide if spots are reaching ear leaves before flowering.",
       "फूल आने से पहले धब्बे भुट्टे वाली पत्ती तक पहुँचें तो पत्तियों के फफूंदनाशक पर सलाह लें।"
     ],
-    "source": "https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn"
+    "source": "https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn",
+    "prevention": [
+      "Record when symptoms first appear and ask about resistant hybrids before the next planting.",
+      "पहले लक्षण दिखने की तारीख लिखें और अगली बुवाई से पहले प्रतिरोधी संकर किस्मों की सलाह लें।"
+    ]
   },
   "8": {
     "practice": [
@@ -63,7 +83,11 @@
       "Confirm the rust type. Mild common rust on resistant hybrids seldom warrants a fungicide.",
       "रतुआ के प्रकार की पुष्टि कराएँ। प्रतिरोधी संकर पर हल्के सामान्य रतुआ में फफूंदनाशक की ज़रूरत कम होती है।"
     ],
-    "source": "https://extension.umn.edu/agriculture/crop-production/corn/common-rust-on-corn"
+    "source": "https://extension.umn.edu/agriculture/crop-production/corn/common-rust-on-corn",
+    "prevention": [
+      "Record when symptoms first appear and ask about resistant hybrids before the next planting.",
+      "पहले लक्षण दिखने की तारीख लिखें और अगली बुवाई से पहले प्रतिरोधी संकर किस्मों की सलाह लें।"
+    ]
   },
   "9": {
     "practice": [
@@ -74,7 +98,11 @@
       "Ask promptly about foliar protection if blight develops before silking on a susceptible hybrid.",
       "संवेदनशील संकर में रेशे निकलने से पहले झुलसा हो तो पत्तियों की सुरक्षा के लिए तुरंत सलाह लें।"
     ],
-    "source": "https://extension.umn.edu/agriculture/crop-production/corn/northern-corn-leaf-blight"
+    "source": "https://extension.umn.edu/agriculture/crop-production/corn/northern-corn-leaf-blight",
+    "prevention": [
+      "Record when symptoms first appear and ask about resistant hybrids before the next planting.",
+      "पहले लक्षण दिखने की तारीख लिखें और अगली बुवाई से पहले प्रतिरोधी संकर किस्मों की सलाह लें।"
+    ]
   },
   "11": {
     "practice": [
@@ -85,7 +113,11 @@
       "Discuss preventive fungicide timing around flowering to protect young berries.",
       "छोटे अंगूर बचाने के लिए फूल आने के समय निवारक फफूंदनाशक पर सलाह लें।"
     ],
-    "source": "https://extension.okstate.edu/fact-sheets/black-rot-of-grapes"
+    "source": "https://extension.okstate.edu/fact-sheets/black-rot-of-grapes",
+    "prevention": [
+      "Keep the vine canopy open so leaves and fruit dry quickly after rain.",
+      "बेलों में हवा की जगह रखें ताकि बारिश के बाद पत्तियाँ और फल जल्दी सूखें।"
+    ]
   },
   "12": {
     "practice": [
@@ -96,7 +128,11 @@
       "A leaf spray cannot repair diseased wood. Ask a vineyard specialist about pruning wound protection.",
       "पत्तियों का छिड़काव रोगग्रस्त लकड़ी ठीक नहीं करता। छँटाई के घाव की सुरक्षा पर विशेषज्ञ से पूछें।"
     ],
-    "source": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/"
+    "source": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/",
+    "prevention": [
+      "Mark problem vines for follow-up and plan pruning with a vineyard specialist.",
+      "दोबारा जाँच के लिए प्रभावित बेलों पर निशान लगाएँ और विशेषज्ञ के साथ छँटाई की योजना बनाएँ।"
+    ]
   },
   "13": {
     "practice": [
@@ -107,7 +143,11 @@
       "Several fungi look alike. Confirm the cause before changing the vineyard fungicide programme.",
       "कई फफूंद एक जैसी दिखती हैं। बाग के फफूंदनाशक कार्यक्रम में बदलाव से पहले कारण की पुष्टि कराएँ।"
     ],
-    "source": "https://fruitscout.mgcafe.uky.edu/leaf-spots-grapes"
+    "source": "https://fruitscout.mgcafe.uky.edu/leaf-spots-grapes",
+    "prevention": [
+      "Keep the vine canopy open so leaves and fruit dry quickly after rain.",
+      "बेलों में हवा की जगह रखें ताकि बारिश के बाद पत्तियाँ और फल जल्दी सूखें।"
+    ]
   },
   "15": {
     "practice": [
@@ -118,7 +158,11 @@
       "No spray cures citrus greening. Follow local advice on controlling the psyllid insect that spreads it.",
       "छिड़काव से ग्रीनिंग ठीक नहीं होती। इसे फैलाने वाले सिल्ला कीट के नियंत्रण पर स्थानीय सलाह लें।"
     ],
-    "source": "https://direct.aphis.usda.gov/plant-pests-diseases/citrus-diseases/citrus-greening-and-asian-citrus-psyllid"
+    "source": "https://direct.aphis.usda.gov/plant-pests-diseases/citrus-diseases/citrus-greening-and-asian-citrus-psyllid",
+    "prevention": [
+      "Use inspected nursery plants and check tender shoots for psyllids.",
+      "जाँची हुई नर्सरी के पौधे लगाएँ और नई कोंपलों पर सिल्ला कीट देखें।"
+    ]
   },
   "16": {
     "practice": [
@@ -129,7 +173,11 @@
       "Ask whether a registered bactericide is appropriate. Copper can injure peach foliage.",
       "पंजीकृत जीवाणुनाशक की उपयुक्तता पूछें। ताँबे से आड़ू की पत्तियों को नुकसान हो सकता है।"
     ],
-    "source": "https://www.canr.msu.edu/ipm/uploads/files/StoneFruitIPM_BacterialSpot8.pdf#page=2"
+    "source": "https://www.canr.msu.edu/ipm/uploads/files/StoneFruitIPM_BacterialSpot8.pdf#page=2",
+    "prevention": [
+      "Choose resistant peach varieties when replacing trees.",
+      "नए पेड़ लगाते समय प्रतिरोधी आड़ू की किस्में चुनें।"
+    ]
   },
   "18": {
     "practice": [
@@ -140,7 +188,11 @@
       "Ask about bacterial spot protection only after confirmation. Copper resistance can limit control.",
       "पुष्टि के बाद ही जीवाणु धब्बे की रोकथाम पूछें। ताँबे के प्रति प्रतिरोध से असर कम हो सकता है।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+    "prevention": [
+      "Use disease-free seed or seedlings and limit water splash between plants.",
+      "रोगमुक्त बीज या पौध लगाएँ और पौधों के बीच पानी के छींटे रोकें।"
+    ]
   },
   "20": {
     "practice": [
@@ -151,7 +203,11 @@
       "Ask whether weather and spread justify a protective early blight fungicide for this crop.",
       "मौसम और फैलाव के अनुसार इस फसल में अगेती झुलसा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+    "prevention": [
+      "Rotate away from tomatoes and potatoes and clear infected crop debris after harvest.",
+      "फसल चक्र में टमाटर और आलू की जगह दूसरे कुल की फसल लगाएँ और कटाई के बाद संक्रमित अवशेष हटाएँ।"
+    ]
   },
   "21": {
     "practice": [
@@ -162,7 +218,11 @@
       "Ask urgently about a product registered specifically for late blight. Early blight products may be unsuitable.",
       "पछेती झुलसा के लिए विशेष रूप से पंजीकृत उत्पाद की तुरंत सलाह लें। अगेती झुलसा की दवा अनुपयुक्त हो सकती है।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+    "prevention": [
+      "Use healthy planting material and watch for local late blight alerts during cool, wet weather.",
+      "स्वस्थ रोपण सामग्री लें और ठंडे, नम मौसम में पछेती झुलसा की स्थानीय चेतावनियाँ देखें।"
+    ]
   },
   "25": {
     "practice": [
@@ -173,7 +233,11 @@
       "Discuss a registered powdery mildew fungicide if susceptible plants face repeated yield loss.",
       "संवेदनशील पौधों में बार-बार उपज घटे तो चूर्णिल आसिता के लिए पंजीकृत फफूंदनाशक की सलाह लें।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/powdery-mildew-of-cucurbits"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/powdery-mildew-of-cucurbits",
+    "prevention": [
+      "Check young leaves for white patches and keep the canopy open for airflow.",
+      "नई पत्तियों पर सफेद चकत्ते देखें और हवा के लिए पौधों में जगह रखें।"
+    ]
   },
   "26": {
     "practice": [
@@ -184,7 +248,11 @@
       "If scorch repeatedly damages the crop, ask about preventive protection and pollinator safety around bloom.",
       "बार-बार झुलसन से नुकसान हो तो फूल आने पर निवारक फफूंदनाशक और परागण कीटों की सुरक्षा पर सलाह लें।"
     ],
-    "source": "https://ipm.ucanr.edu/home-and-landscape/leaf-scorch-of-strawberries/"
+    "source": "https://ipm.ucanr.edu/home-and-landscape/leaf-scorch-of-strawberries/",
+    "prevention": [
+      "Use clean strawberry plants and prevent prolonged leaf wetness.",
+      "स्वस्थ स्ट्रॉबेरी पौधे लगाएँ और पत्तियाँ लंबे समय तक गीली न रहने दें।"
+    ]
   },
   "28": {
     "practice": [
@@ -195,7 +263,11 @@
       "Ask about bacterial spot protection only after confirmation. Copper resistance can limit control.",
       "पुष्टि के बाद ही जीवाणु धब्बे की रोकथाम पूछें। ताँबे के प्रति प्रतिरोध से असर कम हो सकता है।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+    "prevention": [
+      "Use disease-free seed or seedlings and limit water splash between plants.",
+      "रोगमुक्त बीज या पौध लगाएँ और पौधों के बीच पानी के छींटे रोकें।"
+    ]
   },
   "29": {
     "practice": [
@@ -206,7 +278,11 @@
       "Ask whether weather and spread justify a protective early blight fungicide for this crop.",
       "मौसम और फैलाव के अनुसार इस फसल में अगेती झुलसा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+    "prevention": [
+      "Rotate away from tomatoes and potatoes and clear infected crop debris after harvest.",
+      "फसल चक्र में टमाटर और आलू की जगह दूसरे कुल की फसल लगाएँ और कटाई के बाद संक्रमित अवशेष हटाएँ।"
+    ]
   },
   "30": {
     "practice": [
@@ -217,7 +293,11 @@
       "Ask urgently about a product registered specifically for late blight. Early blight products may be unsuitable.",
       "पछेती झुलसा के लिए विशेष रूप से पंजीकृत उत्पाद की तुरंत सलाह लें। अगेती झुलसा की दवा अनुपयुक्त हो सकती है।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+    "prevention": [
+      "Use healthy planting material and watch for local late blight alerts during cool, wet weather.",
+      "स्वस्थ रोपण सामग्री लें और ठंडे, नम मौसम में पछेती झुलसा की स्थानीय चेतावनियाँ देखें।"
+    ]
   },
   "31": {
     "practice": [
@@ -228,7 +308,11 @@
       "Ask about leaf mould fungicides only if humidity control is insufficient. Confirm greenhouse approval.",
       "नमी नियंत्रण पर्याप्त न हो तो पत्ती फफूंद की दवा पर सलाह लें। ग्रीनहाउस में अनुमति की पुष्टि करें।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+    "prevention": [
+      "Allow space between plants and monitor humidity in covered beds.",
+      "पौधों के बीच जगह रखें और ढकी क्यारियों में नमी पर नज़र रखें।"
+    ]
   },
   "32": {
     "practice": [
@@ -239,7 +323,11 @@
       "Ask whether healthy foliage needs preventive protection after Septoria is confirmed.",
       "सेप्टोरिया की पुष्टि के बाद स्वस्थ पत्तियों की सुरक्षा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
     ],
-    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/tomato-leaf-spot-diseases",
+    "prevention": [
+      "Rotate tomatoes with unrelated crops and remove crop residue after harvest.",
+      "टमाटर के बाद दूसरे कुल की फसल लगाएँ और कटाई के बाद फसल अवशेष हटाएँ।"
+    ]
   },
   "33": {
     "practice": [
@@ -250,7 +338,11 @@
       "If mites are confirmed, discuss a selective miticide and the interval before picking tomatoes.",
       "माइट की पुष्टि पर चुनिंदा माइटनाशक और टमाटर की तुड़ाई से पहले प्रतीक्षा अवधि पूछें।"
     ],
-    "source": "https://www.extension.umd.edu/resource/expect-see-two-spotted-spider-mites-vegetables"
+    "source": "https://www.extension.umd.edu/resource/expect-see-two-spotted-spider-mites-vegetables",
+    "prevention": [
+      "Check several plants regularly, especially in hot, dry weather.",
+      "नियमित रूप से कई पौधे जाँचें, खासकर गर्म और सूखे मौसम में।"
+    ]
   },
   "34": {
     "practice": [
@@ -261,7 +353,11 @@
       "Ask about preventive target spot fungicides and rotating modes of action to slow resistance.",
       "लक्ष्य धब्बे के निवारक फफूंदनाशक और प्रतिरोध घटाने के लिए अलग क्रिया वाली दवाओं के क्रम पर सलाह लें।"
     ],
-    "source": "https://ask.ifas.ufl.edu/publication/PP351"
+    "source": "https://ask.ifas.ufl.edu/publication/PP351",
+    "prevention": [
+      "Rotate tomatoes with unrelated crops and remove crop residue after harvest.",
+      "टमाटर के बाद दूसरे कुल की फसल लगाएँ और कटाई के बाद फसल अवशेष हटाएँ।"
+    ]
   },
   "35": {
     "practice": [
@@ -272,7 +368,11 @@
       "No spray cures the virus. Ask about local whitefly management to limit spread.",
       "छिड़काव से विषाणु ठीक नहीं होता। फैलाव घटाने के लिए सफेद मक्खी के स्थानीय नियंत्रण पर सलाह लें।"
     ],
-    "source": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/"
+    "source": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/",
+    "prevention": [
+      "Check transplants for whiteflies before planting and ask about resistant varieties.",
+      "रोपण से पहले पौध में सफेद मक्खी जाँचें और प्रतिरोधी किस्मों के बारे में पूछें।"
+    ]
   },
   "36": {
     "practice": [
@@ -283,6 +383,10 @@
       "No pesticide cures mosaic virus. Confirm the virus and focus on preventing contact spread.",
       "कीटनाशक मोज़ेक विषाणु को ठीक नहीं करता। विषाणु की पुष्टि कराएँ और संपर्क से फैलाव रोकें।"
     ],
-    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+    "prevention": [
+      "Avoid moving tools from suspect plants to healthy plants without cleaning them.",
+      "संदिग्ध पौधे पर इस्तेमाल किए औज़ार बिना साफ़ किए स्वस्थ पौधों पर न लगाएँ।"
+    ]
   }
 }

@@ -69,6 +69,7 @@ def browser_model():
 class Guidance(BaseModel):
     practice: list[str]
     chemical: list[str]
+    prevention: list[str]
     source: str
 
 

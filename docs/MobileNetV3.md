@@ -111,3 +111,7 @@ FastAPI 4.0 exposes the accepted English crop names through GET /api/health. For
 To reproduce the integration check, run `python verify_integration.py datasets/plant.zip` and `node frontend/verify-care.cjs` from the repository root after installing Python and frontend dependencies. The first test compares one image per class at equal input resolution to control for browser and Pillow resizing differences. It runs the real browser inference module through WebAssembly and FastAPI through TestClient. It also tests incorrect crop selections. The second test renders reports, checks both languages and exercises uncertainty handling. Neither requires transmitting images over the network.
 
 Scans are stored in the browser under the site origin. Reopen a report in History and select Print / Save PDF to keep a copy in the selected language. Report links depend on the same browser profile and site.
+
+## Example report
+
+The public route /results/report/?id=example renders a stored FastAPI result for a PlantVillage validation photograph (Tomato___Early_blight, 0012b9d2-2130-4a06-a834-b1f3af34f57e___RS_Erly.B 8389.JPG) from the [training archive](https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset). This example has a fixed score and Grad-CAM grid, is labelled separately and is never written to device history. The real scan route resolves its own ID from the same browser. Recreate the example with the new export if changing models.

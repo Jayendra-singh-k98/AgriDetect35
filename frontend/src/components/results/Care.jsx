@@ -4,21 +4,30 @@ import options from "../../data/care.json"
 
 export default function Care({scan}) {
   const {t}=useApp()
-  if(inconclusive(scan)) return <p>{t("Care plan paused. Centre one leaf on plain paper in even light and scan again. If symptoms spread, contact a local agricultural expert promptly.","देखभाल योजना रोकी गई है। समान रोशनी में सादे कागज़ पर एक पत्ता बीच में रखकर फिर जाँचें। लक्षण फैलें तो तुरंत स्थानीय कृषि विशेषज्ञ से संपर्क करें।")}</p>
-  if(scan.healthy)return <p>{scan.care} {t("No spray is suggested for this result.","इस नतीजे पर छिड़काव की सलाह नहीं है।")}</p>
   const entry=options[scan.index]
-  if(!entry)return <p>{t("Confirm with a local expert.","स्थानीय विशेषज्ञ से पुष्टि कराएँ।")}</p>
-  return <div className="mt-3 space-y-4">
-    <div><h4 className="font-semibold">{t("First steps","पहले क्या करें")}</h4>
-      <p>{scan.care}</p></div>
-    <div className="rounded-xl bg-green-50 p-4 text-green-950 dark:bg-green-900 dark:text-green-50">
-      <h4 className="font-semibold">{t("Organic and non-chemical care","जैविक और गैर-रासायनिक देखभाल")}</h4>
-      <p>{t(...entry.practice)}</p></div>
-    <div><h4 className="font-semibold">{t("Chemical options and limits","रासायनिक विकल्प और सीमाएँ")}</h4>
-      <p>{t(...entry.chemical)}</p></div>
-    <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{t("Do not spray based on a photo. Confirm the diagnosis and local registration for this crop with a local expert. Follow label precautions and the waiting period before harvest.","सिर्फ़ फ़ोटो के आधार पर छिड़काव न करें। स्थानीय विशेषज्ञ से रोग और इस फसल के लिए दवा के पंजीकरण की पुष्टि कराएँ। लेबल की सावधानियाँ और कटाई से पहले प्रतीक्षा अवधि मानें।")}</p>
-    <a className="block break-words underline" href={entry.source} target="_blank" rel="noopener noreferrer">
-      {t("Agricultural reference (English)","कृषि संदर्भ (अंग्रेज़ी)")} · {new URL(entry.source).hostname}
-    </a>
-  </div>
+  const paused=inconclusive(scan)
+  const eligible=!paused&&!scan.healthy&&entry
+  return <section id="care" className="scroll-mt-24 space-y-4">
+    <h2 className="text-xl font-bold">{t("Treatment and prevention","उपचार और रोकथाम")}</h2>
+    {paused&&<p role="status" className="rounded-xl bg-amber-50 p-3 text-amber-950">{t("Care plan paused. Review the reliability warnings, then scan a clear photo of one leaf in even light.","देखभाल योजना रोकी गई है। भरोसे की चेतावनियाँ पढ़ें और समान रोशनी में एक पत्ते की स्पष्ट फ़ोटो से फिर जाँचें।")}</p>}
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div className="rounded-xl bg-green-50 p-4 text-green-950 dark:bg-green-900 dark:text-green-50">
+        <h3 className="mb-2 font-semibold">{t("Organic and non-chemical treatment","जैविक और गैर-रासायनिक उपचार")}</h3>
+        <p>{eligible?t(...entry.practice):paused?t("Confirm the disease before treating or removing plant tissue.","उपचार या पौधे का कोई भाग हटाने से पहले रोग की पुष्टि कराएँ।"):t("No disease-specific treatment is indicated by this scan.","इस जाँच के आधार पर किसी विशेष रोग का उपचार आवश्यक नहीं दिखता।")}</p>
+      </div>
+      <div className="rounded-xl border border-green-200 p-4">
+        <h3 className="mb-2 font-semibold">{t("Chemical treatment and limits","रासायनिक उपचार और सीमाएँ")}</h3>
+        <p>{eligible?t(...entry.chemical):paused?t("No chemical is recommended for an uncertain result. Ask a local crop expert before spraying.","अनिश्चित पहचान पर किसी दवा की सलाह नहीं है। छिड़काव से पहले स्थानीय कृषि विशेषज्ञ से पूछें।"):t("No spray is suggested for this result.","इस नतीजे पर छिड़काव की सलाह नहीं है।")}</p>
+      </div>
+    </div>
+    <div className="rounded-xl border border-green-200 p-4">
+      <h3 className="mb-2 font-semibold">{t("Preventive measures","रोकथाम के उपाय")}</h3>
+      <p>{paused?t("Monitor nearby plants and photograph any new symptoms. If damage spreads, contact a local agricultural expert promptly.","पास के पौधों पर नज़र रखें और नए लक्षणों की फ़ोटो लें। नुकसान बढ़ने पर तुरंत स्थानीय कृषि विशेषज्ञ से संपर्क करें।"):scan.care}</p>
+      {eligible&&<p className="mt-2">{t(...entry.prevention)}</p>}
+    </div>
+    {eligible&&<>
+      <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{t("Do not spray based on a photo. Confirm the diagnosis and local registration for this crop with an expert. Follow label precautions and the waiting period before harvest.","सिर्फ़ फ़ोटो के आधार पर छिड़काव न करें। स्थानीय विशेषज्ञ से रोग और इस फसल के लिए दवा के पंजीकरण की पुष्टि कराएँ। लेबल की सावधानियाँ और कटाई से पहले प्रतीक्षा अवधि मानें।")}</p>
+      <a className="block break-words underline" href={entry.source} target="_blank" rel="noopener noreferrer">{t("Agricultural reference (English)","कृषि संदर्भ (अंग्रेज़ी)")} · {new URL(entry.source).hostname}</a>
+    </>}
+  </section>
 }

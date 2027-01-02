@@ -22,9 +22,13 @@ export default function HeatmapTabs({scan}) {
   const {t}=useApp()
   const {gradcam,thumb,crop,edgeChanged}=scan
   const valid=gradcam?.length===5 && gradcam.every(row=>row.length===5&&row.every(Number.isFinite)) && Math.max(...gradcam.flat())>0
+  const peak=valid?gradcam.flat().indexOf(Math.max(...gradcam.flat())):-1
+  const band=k=>k<2?0:k===2?1:2
+  const zone=band(Math.floor(peak/5))*3+band(peak%5)
+  const location=t(["upper left","upper centre","upper right","middle left","centre","middle right","lower left","lower centre","lower right"],["ऊपर बाएँ","ऊपर बीच में","ऊपर दाएँ","बीच में बाएँ","बीच में","बीच में दाएँ","नीचे बाएँ","नीचे बीच में","नीचे दाएँ"])[zone]
   const labels=[t("Original","मूल फ़ोटो"),t("Grad-CAM","ग्रैड-कैम"),t("Overlay","फ़ोटो पर नक्शा")]
   return <section className="space-y-4">
-    <h2 className="text-xl font-semibold">{t("What influenced this result?","इस नतीजे पर किस हिस्से का असर पड़ा?")}</h2>
+    <h2 className="text-xl font-semibold">{t("Visual explanation · Grad-CAM","दृश्य स्पष्टीकरण · ग्रैड-कैम")}</h2>
     <div className="grid gap-4 sm:grid-cols-3">
       {labels.slice(0,valid?3:1).map((label,i)=><figure key={label}>
         <div className="relative overflow-hidden rounded-xl">
@@ -35,6 +39,7 @@ export default function HeatmapTabs({scan}) {
       </figure>)}
     </div>
     {valid ? <>
+      <p className="font-medium">{t("Strongest positive influence in the photo","फ़ोटो में सबसे अधिक सकारात्मक असर")} · {location}</p>
       <div className="flex items-center gap-3 text-sm">
         {t("Less influence","कम असर")}<span className="h-3 flex-1 rounded-full" style={{background:"linear-gradient(90deg,#1e296e,#0d94ad,#fbd546,#dc2626)"}}/>{t("More influence","अधिक असर")}
       </div>

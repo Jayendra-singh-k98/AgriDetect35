@@ -17,7 +17,7 @@ function Records({scans,t,hi,clear}){
   const rows = scans.filter((p) => (!crop || p.crop === crop) && (!dis || p.disease === dis) && `${p.crop} ${p.disease}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <AppShell>
-      <H1>{t("Prediction history","जाँच का इतिहास")}</H1>
+      <H1>{t("Prediction history","जाँच का इतिहास")}</H1><Link className="mb-5 inline-block rounded-xl border border-green-500 px-4 py-3 font-semibold underline" href="/results/report/?id=example">{t("View full example report · Tomato early blight","पूरी उदाहरण रिपोर्ट देखें · टमाटर का अगेती झुलसा")}</Link>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <input className={input} placeholder={t("Search crop or disease","फसल या रोग खोजें")} aria-label={t("Search","खोजें")} value={q} onChange={(e) => setQ(e.target.value)} />
         <select className={input} aria-label={t("Crop filter","फसल फ़िल्टर")} value={crop} onChange={(e) => setCrop(e.target.value)}><option value="">{t("All crops","सभी फसलें")}</option>{crops.map((c) => <option key={c}>{c}</option>)}</select>

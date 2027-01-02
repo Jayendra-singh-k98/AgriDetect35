@@ -32,21 +32,26 @@ async function test(){
     }).default
     const base={'../common/Providers':{useApp:()=>({t})}}
     const Heatmap=compile('components/results/HeatmapTabs.jsx',base).default
-    const reportScan=describe({id:'example',index:29,score:.95,careAgrees:true,edgeChanged:false,
+    const reportScan=describe({id:'saved',index:29,score:.95,careAgrees:true,edgeChanged:false,
       lightChanged:false,backgroundChanged:false,gradcam:Array(5).fill([0,.2,.3,.7,1]),
       expected:'Tomato',date:'2026-11-01T12:00:00Z',thumb:'/leaf.png',engine:'browser'},hi)
+    let selectedId='example'
     const Report=compile('components/results/Report.jsx',{
       '../common/Providers':{useApp:()=>({t,hi,ready:true,scans:[reportScan]})},
       '../../lib/reliability.mjs':reliability,'./HeatmapTabs':Heatmap,'./Care':Care,
-      '../../data/guide':{crops:require('./src/data/crops.json')},
-      'next/link':'a','next/navigation':{useSearchParams:()=>new URLSearchParams('id=example')},
+      '../../data/example.json':require('./src/data/example.json'),'../../data/guide':{describe,crops:require('./src/data/crops.json')},
+      'next/link':'a','next/navigation':{useSearchParams:()=>new URLSearchParams('id='+selectedId)},
       '../layout/AppShell':React.Fragment,'../common/ui':compile('components/common/ui.jsx')
     }).default
     const full=()=>render(React.createElement(Report))
     const html=full()
     assert(html.includes(t('Print / Save PDF','प्रिंट / PDF सहेजें')))
     assert(html.includes(options[29].source))
+    for(const heading of [t('Possible cause','संभावित कारण'),t('Predicted disease','अनुमानित रोग'),t('Symptoms and explanation','लक्षण और स्पष्टीकरण'),t('Visual explanation','दृश्य स्पष्टीकरण'),t('Organic and non-chemical treatment','जैविक और गैर-रासायनिक उपचार'),t('Chemical treatment and limits','रासायनिक उपचार और सीमाएँ'),t('Preventive measures','रोकथाम के उपाय'),t('Prediction reliability warnings','अनुमान की विश्वसनीयता से जुड़ी चेतावनियाँ')])assert(html.includes(heading),heading)
     assert.equal(html.split('<canvas').length,3)
+    assert(html.includes('PlantVillage')&&html.includes('96%'))
+    selectedId='saved'
+    assert(full().includes('95%')&&!full().includes('PlantVillage'))
     reportScan.cropMismatch=true
     assert(!full().includes(options[29].source))
     assert(full().includes(t("Inconclusive scan","नतीजा अनिश्चित")))
@@ -59,7 +64,7 @@ async function test(){
       if(!scan.healthy){
         const entry=options[index]
         assert(html().includes(entry.source))
-        for(const field of ['practice','chemical']){
+        for(const field of ['practice','chemical','prevention']){
           assert(html().includes(entry[field][+hi]))
           assert.equal(/[ऀ-ॿ]/.test(entry[field][+hi]),hi)
         }
