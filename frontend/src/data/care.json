@@ -1,0 +1,288 @@
+{
+  "0": {
+    "practice": [
+      "Collect fallen leaves and thin crowded branches to help new leaves dry.",
+      "गिरे पत्ते समेटें और घनी शाखाओं की छँटाई करें ताकि नई पत्तियाँ जल्दी सूखें।"
+    ],
+    "chemical": [
+      "If scab recurs, ask about protecting emerging apple leaves with a registered fungicide.",
+      "स्कैब बार-बार हो तो नई पत्तियों की सुरक्षा के लिए पंजीकृत फफूंदनाशक की सलाह लें।"
+    ],
+    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/apple-scab"
+  },
+  "1": {
+    "practice": [
+      "Check for dried fruit and dead branches. After confirmation, clear mummified apples from the orchard.",
+      "सूखे फल और मृत शाखाएँ देखें। पुष्टि के बाद बाग से सिकुड़े हुए सूखे सेब हटाएँ।"
+    ],
+    "chemical": [
+      "Ask whether fruit protection is needed alongside orchard sanitation. Sprays cannot restore rotten fruit.",
+      "बाग की सफाई के साथ फल बचाने के लिए फफूंदनाशक की ज़रूरत पूछें। सड़े फल ठीक नहीं होंगे।"
+    ],
+    "source": "https://apples.extension.org/black-rot-of-apple/"
+  },
+  "2": {
+    "practice": [
+      "Look for orange spots and nearby juniper galls. Choose rust-resistant apples for new planting.",
+      "नारंगी धब्बे और पास के जुनिपर पर गाँठें देखें। नए बाग में रतुआ प्रतिरोधी सेब चुनें।"
+    ],
+    "chemical": [
+      "Light infections often need no spray. Discuss preventive fungicides only for recurring damage.",
+      "हल्के संक्रमण में अक्सर छिड़काव ज़रूरी नहीं होता। बार-बार नुकसान पर ही निवारक फफूंदनाशक की सलाह लें।"
+    ],
+    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/cedar-apple-rust"
+  },
+  "5": {
+    "practice": [
+      "Inspect young cherry shoots for white growth. Reduce crowding to improve airflow.",
+      "चेरी की नई टहनियों पर सफेद परत देखें। हवा के लिए घनी शाखाएँ कम करें।"
+    ],
+    "chemical": [
+      "Ask about powdery mildew protection for susceptible fruit and shoots. Check harvest limits first.",
+      "संवेदनशील फल और टहनियों को चूर्णिल आसिता से बचाने के लिए फफूंदनाशक पर सलाह लें। तुड़ाई का अंतराल जाँचें।"
+    ],
+    "source": "https://ipm.ucanr.edu/agriculture/cherry/powdery-mildew/"
+  },
+  "7": {
+    "practice": [
+      "Check rectangular spots between veins. Rotate away from maize and select a tolerant hybrid.",
+      "नसों के बीच आयताकार धब्बे देखें। अगली बार दूसरी फसल और फिर सहनशील मक्का संकर चुनें।"
+    ],
+    "chemical": [
+      "Ask about a foliar fungicide if spots are reaching ear leaves before flowering.",
+      "फूल आने से पहले धब्बे भुट्टे वाली पत्ती तक पहुँचें तो पत्तियों के फफूंदनाशक पर सलाह लें।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn"
+  },
+  "8": {
+    "practice": [
+      "Check both leaf surfaces for brown pustules. Choose resistant maize hybrids.",
+      "पत्ती के दोनों ओर भूरे उभरे दाने देखें। रतुआ प्रतिरोधी मक्का संकर चुनें।"
+    ],
+    "chemical": [
+      "Confirm the rust type. Mild common rust on resistant hybrids seldom warrants a fungicide.",
+      "रतुआ के प्रकार की पुष्टि कराएँ। प्रतिरोधी संकर पर हल्के सामान्य रतुआ में फफूंदनाशक की ज़रूरत कम होती है।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/crop-production/corn/common-rust-on-corn"
+  },
+  "9": {
+    "practice": [
+      "Check long grey lesions before silking. Plan crop rotation and resistant maize seed.",
+      "रेशे निकलने से पहले लंबे धूसर घाव देखें। फसल चक्र अपनाएँ और प्रतिरोधी मक्का बीज चुनें।"
+    ],
+    "chemical": [
+      "Ask promptly about foliar protection if blight develops before silking on a susceptible hybrid.",
+      "संवेदनशील संकर में रेशे निकलने से पहले झुलसा हो तो पत्तियों की सुरक्षा के लिए तुरंत सलाह लें।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/crop-production/corn/northern-corn-leaf-blight"
+  },
+  "11": {
+    "practice": [
+      "Remove shrivelled grape clusters after confirmation and open the canopy for drying.",
+      "पुष्टि के बाद सूखे अंगूर के गुच्छे हटाएँ और बेल में हवा के लिए जगह बनाएँ।"
+    ],
+    "chemical": [
+      "Discuss preventive fungicide timing around flowering to protect young berries.",
+      "छोटे अंगूर बचाने के लिए फूल आने के समय निवारक फफूंदनाशक पर सलाह लें।"
+    ],
+    "source": "https://extension.okstate.edu/fact-sheets/black-rot-of-grapes"
+  },
+  "12": {
+    "practice": [
+      "Mark affected vines and have the woody trunk checked. Ask about pruning in dry weather.",
+      "प्रभावित बेलों को चिह्नित कर तने की जाँच कराएँ। सूखे मौसम में छँटाई की सलाह लें।"
+    ],
+    "chemical": [
+      "A leaf spray cannot repair diseased wood. Ask a vineyard specialist about pruning wound protection.",
+      "पत्तियों का छिड़काव रोगग्रस्त लकड़ी ठीक नहीं करता। छँटाई के घाव की सुरक्षा पर विशेषज्ञ से पूछें।"
+    ],
+    "source": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/"
+  },
+  "13": {
+    "practice": [
+      "Clear weeds and thin crowded grape foliage to shorten the time leaves stay wet.",
+      "खरपतवार हटाएँ और अंगूर की घनी पत्तियों को कम करें ताकि वे जल्दी सूखें।"
+    ],
+    "chemical": [
+      "Several fungi look alike. Confirm the cause before changing the vineyard fungicide programme.",
+      "कई फफूंद एक जैसी दिखती हैं। बाग के फफूंदनाशक कार्यक्रम में बदलाव से पहले कारण की पुष्टि कराएँ।"
+    ],
+    "source": "https://fruitscout.mgcafe.uky.edu/leaf-spots-grapes"
+  },
+  "15": {
+    "practice": [
+      "Do not move citrus cuttings or nursery plants. Contact the local agriculture office promptly for testing.",
+      "नींबू वर्ग की कलम या पौधे न ले जाएँ। जाँच के लिए तुरंत स्थानीय कृषि कार्यालय से संपर्क करें।"
+    ],
+    "chemical": [
+      "No spray cures citrus greening. Follow local advice on controlling the psyllid insect that spreads it.",
+      "छिड़काव से ग्रीनिंग ठीक नहीं होती। इसे फैलाने वाले सिल्ला कीट के नियंत्रण पर स्थानीय सलाह लें।"
+    ],
+    "source": "https://direct.aphis.usda.gov/plant-pests-diseases/citrus-diseases/citrus-greening-and-asian-citrus-psyllid"
+  },
+  "16": {
+    "practice": [
+      "Inspect peach fruits as well as leaves and choose resistant varieties for replanting.",
+      "पत्तियों के साथ आड़ू के फल भी जाँचें। दोबारा रोपण के लिए प्रतिरोधी किस्म चुनें।"
+    ],
+    "chemical": [
+      "Ask whether a registered bactericide is appropriate. Copper can injure peach foliage.",
+      "पंजीकृत जीवाणुनाशक की उपयुक्तता पूछें। ताँबे से आड़ू की पत्तियों को नुकसान हो सकता है।"
+    ],
+    "source": "https://www.canr.msu.edu/ipm/uploads/files/StoneFruitIPM_BacterialSpot8.pdf#page=2"
+  },
+  "18": {
+    "practice": [
+      "Use clean seed and transplants. Avoid working among wet plants and clean tools between beds.",
+      "स्वच्छ बीज और पौध लें। गीले पौधों में काम न करें और क्यारियों के बीच औज़ार साफ़ करें।"
+    ],
+    "chemical": [
+      "Ask about bacterial spot protection only after confirmation. Copper resistance can limit control.",
+      "पुष्टि के बाद ही जीवाणु धब्बे की रोकथाम पूछें। ताँबे के प्रति प्रतिरोध से असर कम हो सकता है।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+  },
+  "20": {
+    "practice": [
+      "Use straw mulch to reduce soil splash. Water at the base and check older leaves first.",
+      "मिट्टी के छींटे रोकने के लिए पुआल बिछाएँ। जड़ में सिंचाई करें और पहले पुरानी पत्तियाँ जाँचें।"
+    ],
+    "chemical": [
+      "Ask whether weather and spread justify a protective early blight fungicide for this crop.",
+      "मौसम और फैलाव के अनुसार इस फसल में अगेती झुलसा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+  },
+  "21": {
+    "practice": [
+      "Keep suspect plant material in place. Seek urgent confirmation and check neighbouring tomato and potato plants.",
+      "संदिग्ध पौध सामग्री न ले जाएँ। तुरंत पुष्टि कराएँ और पास के टमाटर तथा आलू के पौधे जाँचें।"
+    ],
+    "chemical": [
+      "Ask urgently about a product registered specifically for late blight. Early blight products may be unsuitable.",
+      "पछेती झुलसा के लिए विशेष रूप से पंजीकृत उत्पाद की तुरंत सलाह लें। अगेती झुलसा की दवा अनुपयुक्त हो सकती है।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+  },
+  "25": {
+    "practice": [
+      "Check both sides of squash leaves. Control weeds and leave space for airflow.",
+      "स्क्वैश की पत्तियों के दोनों ओर देखें। खरपतवार हटाएँ और हवा के लिए जगह रखें।"
+    ],
+    "chemical": [
+      "Discuss a registered powdery mildew fungicide if susceptible plants face repeated yield loss.",
+      "संवेदनशील पौधों में बार-बार उपज घटे तो चूर्णिल आसिता के लिए पंजीकृत फफूंदनाशक की सलाह लें।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/powdery-mildew-of-cucurbits"
+  },
+  "26": {
+    "practice": [
+      "Keep strawberry foliage dry and clear old plant debris at the end of the season.",
+      "स्ट्रॉबेरी की पत्तियाँ सूखी रखें और मौसम के अंत में पुराने पौध अवशेष हटाएँ।"
+    ],
+    "chemical": [
+      "If scorch repeatedly damages the crop, ask about preventive protection and pollinator safety around bloom.",
+      "बार-बार झुलसन से नुकसान हो तो फूल आने पर निवारक फफूंदनाशक और परागण कीटों की सुरक्षा पर सलाह लें।"
+    ],
+    "source": "https://ipm.ucanr.edu/home-and-landscape/leaf-scorch-of-strawberries/"
+  },
+  "28": {
+    "practice": [
+      "Use clean seed and transplants. Avoid working among wet plants and clean tools between beds.",
+      "स्वच्छ बीज और पौध लें। गीले पौधों में काम न करें और क्यारियों के बीच औज़ार साफ़ करें।"
+    ],
+    "chemical": [
+      "Ask about bacterial spot protection only after confirmation. Copper resistance can limit control.",
+      "पुष्टि के बाद ही जीवाणु धब्बे की रोकथाम पूछें। ताँबे के प्रति प्रतिरोध से असर कम हो सकता है।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+  },
+  "29": {
+    "practice": [
+      "Use straw mulch to reduce soil splash. Water at the base and check older leaves first.",
+      "मिट्टी के छींटे रोकने के लिए पुआल बिछाएँ। जड़ में सिंचाई करें और पहले पुरानी पत्तियाँ जाँचें।"
+    ],
+    "chemical": [
+      "Ask whether weather and spread justify a protective early blight fungicide for this crop.",
+      "मौसम और फैलाव के अनुसार इस फसल में अगेती झुलसा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+  },
+  "30": {
+    "practice": [
+      "Keep suspect plant material in place. Seek urgent confirmation and check neighbouring tomato and potato plants.",
+      "संदिग्ध पौध सामग्री न ले जाएँ। तुरंत पुष्टि कराएँ और पास के टमाटर तथा आलू के पौधे जाँचें।"
+    ],
+    "chemical": [
+      "Ask urgently about a product registered specifically for late blight. Early blight products may be unsuitable.",
+      "पछेती झुलसा के लिए विशेष रूप से पंजीकृत उत्पाद की तुरंत सलाह लें। अगेती झुलसा की दवा अनुपयुक्त हो सकती है।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+  },
+  "31": {
+    "practice": [
+      "Ventilate covered tomato beds. Check the underside for olive growth and avoid wetting leaves.",
+      "ढकी टमाटर क्यारियों में हवा आने दें। पत्तियों के नीचे जैतूनी परत देखें और पत्तियाँ गीली न करें।"
+    ],
+    "chemical": [
+      "Ask about leaf mould fungicides only if humidity control is insufficient. Confirm greenhouse approval.",
+      "नमी नियंत्रण पर्याप्त न हो तो पत्ती फफूंद की दवा पर सलाह लें। ग्रीनहाउस में अनुमति की पुष्टि करें।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+  },
+  "32": {
+    "practice": [
+      "Mulch below tomatoes and avoid splash. Check lower leaves for small spots with dark specks.",
+      "टमाटर के नीचे पलवार बिछाएँ और छींटे रोकें। निचली पत्तियों पर काले बिंदुओं वाले छोटे धब्बे देखें।"
+    ],
+    "chemical": [
+      "Ask whether healthy foliage needs preventive protection after Septoria is confirmed.",
+      "सेप्टोरिया की पुष्टि के बाद स्वस्थ पत्तियों की सुरक्षा के लिए निवारक फफूंदनाशक की ज़रूरत पूछें।"
+    ],
+    "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/tomato-leaf-spot-diseases"
+  },
+  "33": {
+    "practice": [
+      "Inspect leaf undersides with a lens. Ask about predatory mites early in a greenhouse infestation.",
+      "लेंस से पत्तियों का निचला भाग देखें। ग्रीनहाउस में शुरुआत में ही शिकारी माइट के उपयोग पर सलाह लें।"
+    ],
+    "chemical": [
+      "If mites are confirmed, discuss a selective miticide and the interval before picking tomatoes.",
+      "माइट की पुष्टि पर चुनिंदा माइटनाशक और टमाटर की तुड़ाई से पहले प्रतीक्षा अवधि पूछें।"
+    ],
+    "source": "https://www.extension.umd.edu/resource/expect-see-two-spotted-spider-mites-vegetables"
+  },
+  "34": {
+    "practice": [
+      "Start with healthy transplants, remove volunteer tomatoes and rotate to unrelated crops.",
+      "स्वस्थ पौध लगाएँ, अपने आप उगे टमाटर हटाएँ और दूसरे कुल की फसल से फसल चक्र अपनाएँ।"
+    ],
+    "chemical": [
+      "Ask about preventive target spot fungicides and rotating modes of action to slow resistance.",
+      "लक्ष्य धब्बे के निवारक फफूंदनाशक और प्रतिरोध घटाने के लिए अलग क्रिया वाली दवाओं के क्रम पर सलाह लें।"
+    ],
+    "source": "https://ask.ifas.ufl.edu/publication/PP351"
+  },
+  "35": {
+    "practice": [
+      "Look for whiteflies under young leaves. Use clean seedlings and insect screens in nurseries.",
+      "नई पत्तियों के नीचे सफेद मक्खी देखें। नर्सरी में स्वस्थ पौध और कीटरोधी जाली का उपयोग करें।"
+    ],
+    "chemical": [
+      "No spray cures the virus. Ask about local whitefly management to limit spread.",
+      "छिड़काव से विषाणु ठीक नहीं होता। फैलाव घटाने के लिए सफेद मक्खी के स्थानीय नियंत्रण पर सलाह लें।"
+    ],
+    "source": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/"
+  },
+  "36": {
+    "practice": [
+      "Wash hands and clean tools before handling other tomatoes. Use tested seed.",
+      "दूसरे टमाटर छूने से पहले हाथ धोएँ और औज़ार साफ़ करें। जाँचा हुआ बीज लें।"
+    ],
+    "chemical": [
+      "No pesticide cures mosaic virus. Confirm the virus and focus on preventing contact spread.",
+      "कीटनाशक मोज़ेक विषाणु को ठीक नहीं करता। विषाणु की पुष्टि कराएँ और संपर्क से फैलाव रोकें।"
+    ],
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+  }
+}

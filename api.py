@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from threading import Lock
 
+from segmentation import leaf_mask, composite
 import numpy as np
 import onnxruntime as ort
 from fastapi import FastAPI, HTTPException, Request, UploadFile
@@ -15,6 +16,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "frontend/public"
 meta = json.loads((PUBLIC / "model.json").read_text())
+care = json.loads((ROOT/'frontend/src/data/care.json').read_text(encoding='utf8'))
 classes, size = meta["classes"], meta["size"]
 options = ort.SessionOptions()
 options.intra_op_num_threads = 1
@@ -23,7 +25,7 @@ session = ort.InferenceSession(str(PUBLIC / "leaf.onnx"), options,
                                providers=["CPUExecutionProvider"])
 assert session.get_outputs()[0].shape[-1] == len(classes) == 38
 lock = Lock()
-app = FastAPI(title="AgriDetect AI", version="2.0")
+app = FastAPI(title="AgriDetect AI", version="3.0")
 MB = 1024 * 1024
 
 
@@ -75,10 +77,11 @@ def predict(file: UploadFile):
             raise HTTPException(400,"Invalid image")
         if x.std(axis=(0,1)).max() < 0.025:
             raise HTTPException(422,"Low contrast. Retake a clear leaf photo.")
+        pixels = np.rint(x*255).astype(np.uint8)
         x -= np.array([.485,.456,.406],dtype=np.float32)
         x /= np.array([.229,.224,.225],dtype=np.float32)
         tensor = x.transpose(2,0,1)[None]
-        scores, cam, similarity = session.run(None, {"leaf": tensor})
+        scores, cam, similarity, management = session.run(None, {"leaf": tensor})
         if not np.isfinite(similarity[0]) or similarity[0] < meta["minimumSimilarity"]:
             raise HTTPException(422, "Unsupported image. Try a clear photo of one supported leaf.")
         scores = scores[0]
@@ -88,9 +91,29 @@ def predict(file: UploadFile):
         masked[:,:,edge:-edge,edge:-edge] = tensor[:,:,edge:-edge,edge:-edge]
         other = session.run(["scores"], {"leaf": masked})[0][0]
         score = float(probs.max()/probs.sum())
-        uncertain = score < .75 or other.argmax() != scores.argmax() or cam.max() <= 0
-        return {"label": classes[int(scores.argmax())], "score": score, "uncertain": bool(uncertain),
-                "gradcam": cam[0].tolist(), "edgeChanged": bool(other.argmax() != scores.argmax())}
+        winner = int(scores.argmax())
+        def changed(image):
+            normalized = (image.astype(np.float32)/255 - np.array([.485,.456,.406],np.float32))/np.array([.229,.224,.225],np.float32)
+            logits = session.run(["scores"], {"leaf": normalized.transpose(2,0,1)[None]})[0][0]
+            return bool(logits.argmax() != winner)
+
+        mask = leaf_mask(pixels)
+        background = None
+        if .09 < mask.mean() < .94:
+            background = changed(composite(pixels,mask,[124,116,104]))
+        lighting = any(changed(np.minimum(pixels*factor,255).astype(np.uint8)) for factor in (.7,1.3))
+        family = int(management[0].argmax())
+        agrees = family == meta['careRoute'][winner] and management[0,family] >= .75
+        edge = bool(other.argmax() != winner)
+        uncertain = score < .75 or edge or cam.max() <= 0 or lighting or background is not False or not agrees
+        return {"label": classes[winner], "score": score, "uncertain": bool(uncertain),
+                "gradcam": cam[0].tolist(), "edgeChanged": edge,
+                "lightChanged":lighting, "backgroundChanged":background, "careAgrees":bool(agrees),
+                "managementFamily":meta['families'][family],
+                "recommendation": None if uncertain else care.get(str(winner)),
+                "guidanceLanguages": ["en", "hi"],
+                "precaution": ["Confirm locally before treatment. Follow the registered crop label.",
+                               "उपचार से पहले स्थानीय पुष्टि कराएँ। फसल के पंजीकृत लेबल का पालन करें।"]}
     finally:
         lock.release()
 
