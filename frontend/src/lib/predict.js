@@ -8,13 +8,13 @@ export async function loadBrowserModel(local){
  const options={credentials:"omit",signal:ctrl.signal}
  try{
   const info=await (await fetch(service+"/api/health",options)).json()
-  if(!info.ready||info.size!==local.size||JSON.stringify(info.classes)!==JSON.stringify(local.classes))
+  if(info.integrity!==local.integrity||!info.ready||info.size!==local.size||JSON.stringify(info.classes)!==JSON.stringify(local.classes))
     throw new Error("Model label mismatch")
-  const res=await fetch(service+"/api/model",{...options,integrity:local.integrity})
+  const res=await fetch(service+"/api/model?v="+encodeURIComponent(local.integrity),{...options,integrity:local.integrity})
   if(!res.ok)throw new Error("Model unavailable")
   return {weights:new Uint8Array(await res.arrayBuffer()),classes:info.classes}
  }catch{
-  return {weights:"/leaf.onnx",classes:local.classes}
+  return {weights:"/leaf.onnx?v="+encodeURIComponent(local.integrity),classes:local.classes}
  }finally{clearTimeout(timer)}
 }
 
@@ -43,13 +43,13 @@ async function predict({img,file}){
  }
  if(contrast<.025)throw new Error("contrast")
  if(['localhost','127.0.0.1'].includes(location.hostname)&&localAPI===undefined) localAPI=await fetch('/api/health').then(r=>r.ok?r.json():null).catch(()=>null)
- if(localAPI?.classes){
+ if(localAPI?.integrity===local.integrity){
   const data=new FormData()
   data.append('file',file)
   const res=await fetch('/api/predict',{method:'POST',body:data})
   if(!res.ok)throw Error()
-  const {label,score}=await res.json()
-  return {engine:"api",id:localAPI.classes.indexOf(label),score}
+  const {label,score,gradcam,edgeChanged}=await res.json()
+  return {engine:"api",id:localAPI.classes.indexOf(label),score,gradcam,edgeChanged}
  }
  if(!session){
   if(!window.ort)await new Promise((resolve,reject)=>{
@@ -65,9 +65,18 @@ async function predict({img,file}){
 
  const x=new Float32Array(n*3)
  for(let c=0;c<3;c++)for(let i=0;i<n;i++)x[c*n+i]=(pixels[4*i+c]/255-[.485,.456,.406][c])/[.229,.224,.225][c]
- const {scores}=await session.runtime.run({leaf:new window.ort.Tensor('float32',x,[1,3,size,size])})
+ const {scores,gradcam}=await session.runtime.run({leaf:new window.ort.Tensor('float32',x,[1,3,size,size])})
  const max=Math.max(...scores.data)
- return {engine:"browser",id:local.classes.indexOf(session.classes[scores.data.indexOf(max)]),score:1/scores.data.reduce((sum,v)=>sum+Math.exp(v-max),0)}
+ const masked=new Float32Array(x.length)
+ const edge=Math.floor(size/10)
+ for(let c=0;c<3;c++)for(let y=edge;y<size-edge;y++){
+  const off=c*n+y*size
+  masked.set(x.subarray(off+edge,off+size-edge),off+edge)
+ }
+ const other=await session.runtime.run({leaf:new window.ort.Tensor('float32',masked,[1,3,size,size])},['scores'])
+ const edgeChanged=other.scores.data.indexOf(Math.max(...other.scores.data))!==scores.data.indexOf(max)
+ const grid=Array.from({length:5},(_,y)=>Array.from(gradcam.data.slice(y*5,y*5+5)))
+ return {engine:"browser",edgeChanged,gradcam:grid,id:local.classes.indexOf(session.classes[scores.data.indexOf(max)]),score:1/scores.data.reduce((sum,v)=>sum+Math.exp(v-max),0)}
 }
 
 export async function analyzeLeaf(file,url){
@@ -75,12 +84,12 @@ export async function analyzeLeaf(file,url){
  img.src=url
  await img.decode()
  if(img.width*img.height>25000000)throw new Error("size")
- const {id:index,score,engine}=await predict({img,file})
+ const {id:index,score,engine,gradcam,edgeChanged}=await predict({img,file})
  if(index<0||index>=38||!Number.isFinite(score))throw new Error("Invalid result")
  const canvas=document.createElement("canvas")
  const ratio=Math.min(1,300/Math.max(img.width,img.height))
  canvas.width=Math.max(1,Math.round(img.width*ratio))
  canvas.height=Math.max(1,Math.round(img.height*ratio))
  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height)
- return {id:String(Date.now()),index,score,engine,date:new Date().toISOString(),thumb:canvas.toDataURL("image/jpeg",.75)}
+ return {id:String(Date.now()),index,score,engine,gradcam,edgeChanged,date:new Date().toISOString(),thumb:canvas.toDataURL("image/jpeg",.75)}
 }
