@@ -78,14 +78,18 @@ def predict(file: UploadFile):
         x -= np.array([.485,.456,.406],dtype=np.float32)
         x /= np.array([.229,.224,.225],dtype=np.float32)
         tensor = x.transpose(2,0,1)[None]
-        scores, cam = session.run(None, {"leaf": tensor})
+        scores, cam, similarity = session.run(None, {"leaf": tensor})
+        if not np.isfinite(similarity[0]) or similarity[0] < meta["minimumSimilarity"]:
+            raise HTTPException(422, "Unsupported image. Try a clear photo of one supported leaf.")
         scores = scores[0]
         probs = np.exp(scores - scores.max())
         edge = size // 10
         masked = np.zeros_like(tensor)
         masked[:,:,edge:-edge,edge:-edge] = tensor[:,:,edge:-edge,edge:-edge]
         other = session.run(["scores"], {"leaf": masked})[0][0]
-        return {"label": classes[int(scores.argmax())], "score": float(probs.max()/probs.sum()),
+        score = float(probs.max()/probs.sum())
+        uncertain = score < .75 or other.argmax() != scores.argmax() or cam.max() <= 0
+        return {"label": classes[int(scores.argmax())], "score": score, "uncertain": bool(uncertain),
                 "gradcam": cam[0].tolist(), "edgeChanged": bool(other.argmax() != scores.argmax())}
     finally:
         lock.release()

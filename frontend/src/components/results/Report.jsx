@@ -11,8 +11,10 @@ export default function Report(){
   const {t,scans,ready}=useApp()
   const p=scans.find(s=>s.id===id)
   if(!p)return <AppShell>{ready?t("Report unavailable in this browser.","इस ब्राउज़र में रिपोर्ट उपलब्ध नहीं है।"):"…"} <Link href="/detect" className={btn}>{t("New scan","नई जाँच")}</Link></AppShell>
+  const uncertain=p.cropMismatch||p.score<.75||p.edgeChanged||!p.gradcam?.flat().some(v=>v>0)
   return <AppShell>
     <H1>{t("Detection result","जाँच का परिणाम")}</H1>
+    {uncertain&&<p role="alert" className="mb-4 rounded-xl bg-amber-100 p-4 text-amber-950">{t("Inconclusive scan. The match below is tentative. Retake the photo before using this result.","नतीजा अनिश्चित है। नीचे केवल संभावित पहचान है। इस नतीजे के उपयोग से पहले दोबारा फ़ोटो लें।")}</p>}
     {p.cropMismatch&&<p role="alert" className="mb-4 rounded-xl bg-amber-100 p-4 text-amber-950">{t("The predicted crop differs from your selection. Disregard this diagnosis and check with a local expert.","अनुमानित फसल आपके चयन से अलग है। इस पहचान पर भरोसा न करें और स्थानीय विशेषज्ञ से जाँच कराएँ।")}</p>}
     <Card className="mb-5"><HeatmapTabs scan={p}/></Card>
     <div className="grid gap-4 lg:grid-cols-2">
@@ -21,7 +23,7 @@ export default function Report(){
         <p className="mt-4 text-sm">MobileNetV3-Small · 160 × 160 RGB</p>
         {p.engine&&<p className="text-sm">{p.engine==="api"?t("Analyzed by FastAPI","FastAPI से जाँच हुई"):t("Analyzed in this browser","इस ब्राउज़र में जाँच हुई")}</p>}</Card>
       <div className="space-y-4"><Card>
-        <h3 className="font-semibold">{t("Prediction","अनुमान")}</h3>
+        <h3 className="font-semibold">{uncertain?t("Tentative match","संभावित पहचान"):t("Prediction","अनुमान")}</h3>
         <p className="mt-3">{t("Model score","मॉडल स्कोर")} · {p.confidence}%</p>
         <div className="mt-1 h-3 rounded-full bg-green-100"><div className="h-3 rounded-full bg-green-700" style={{width:p.confidence+"%"}}/></div>
         {p.score<.75&&<p className="mt-3 font-bold">{t("Uncertain result. Retake the photo.","पहचान अनिश्चित है। फिर से फ़ोटो लें।")}</p>}

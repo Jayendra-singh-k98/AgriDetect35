@@ -37,7 +37,7 @@ export default function Uploader() {
       save({...record,expected,cropMismatch:Boolean(crop && (record.index<crop[3]||record.index>crop[4]))})
       router.push("/results/report/?id="+record.id)
     } catch(e){
-      setError(e.message==="contrast"?t("Too little detail. Retake a clear photo of one leaf.","पत्ता साफ़ नहीं दिख रहा है। एक पत्ते की स्पष्ट फ़ोटो दोबारा लें।"):e.message==="size"?t("Choose a photo below 25 megapixels.","25 मेगापिक्सेल से छोटी फ़ोटो चुनें।"):t("Scan failed. Check your connection and try another clear photo.","जाँच विफल रही। कनेक्शन जाँचकर दूसरी साफ़ फ़ोटो चुनें।"))
+      setError(e.message==="unsupported"?t("This photo looks different from the supported leaf examples. Try one clear leaf on plain paper. No diagnosis was saved.","यह फ़ोटो समर्थित पत्तियों के नमूनों से अलग है। सादे कागज़ पर एक पत्ते की स्पष्ट फ़ोटो लें। कोई पहचान सहेजी नहीं गई।"):e.message==="contrast"?t("Too little detail. Retake a clear photo of one leaf.","पत्ता साफ़ नहीं दिख रहा है। एक पत्ते की स्पष्ट फ़ोटो दोबारा लें।"):e.message==="size"?t("Choose a photo below 25 megapixels.","25 मेगापिक्सेल से छोटी फ़ोटो चुनें।"):t("Scan failed. Check your connection and try another clear photo.","जाँच विफल रही। कनेक्शन जाँचकर दूसरी साफ़ फ़ोटो चुनें।"))
       setLoading(false)
     }
   };
@@ -51,10 +51,12 @@ export default function Uploader() {
               <select disabled={loading} className="ml-2 rounded-lg border bg-white p-2 text-green-950" value={expected} onChange={e=>setExpected(e.target.value)}>
                 <option value="">{t("Unknown","पता नहीं")}</option>
                 {crops.map(c=><option key={c[1]} value={c[1]}>{c[0]} {c[hi?2:1]}</option>)}
+                <option value="other">{t("Crop not listed","फसल सूची में नहीं है")}</option>
               </select>
             </label>
+            {expected==="other"&&<p role="alert" className="text-center">{t("This crop is unsupported. Please consult a local crop expert.","यह फसल समर्थित नहीं है। स्थानीय कृषि विशेषज्ञ से सलाह लें।")}</p>}
             <div className="flex flex-wrap justify-center gap-3">
-              <button className={btn} disabled={loading} onClick={analyze}>{loading && <Loader2 className="animate-spin" size={18} />}{loading?t("Analyzing…","जाँच जारी है…"):t("Analyze image","जाँच शुरू करें")}</button>
+              <button className={btn} disabled={loading||expected==="other"} onClick={analyze}>{loading && <Loader2 className="animate-spin" size={18} />}{loading?t("Analyzing…","जाँच जारी है…"):t("Analyze image","जाँच शुरू करें")}</button>
               <button className={btn2} disabled={loading} onClick={() => ref.current.click()}><RefreshCw size={16} />{t("Replace image","फ़ोटो बदलें")}</button>
               <button className={btn2} disabled={loading} onClick={() => setImg(null)}><Trash2 size={16} />{t("Remove image","हटाएँ")}</button>
             </div>

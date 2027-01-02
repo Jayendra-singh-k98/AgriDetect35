@@ -41,7 +41,15 @@ On a new machine, install Python 3.12, create a virtual environment, install req
 
 ```powershell
 .venv/Scripts/python mobile.py
+Copy-Item ml/outputs/mobile.pt ml/outputs/baseline.pt
+.venv/Scripts/python fit_support.py ml/outputs
+.venv/Scripts/python train_background.py datasets/plant.zip ml/outputs
+.venv/Scripts/python evaluate_conditions.py datasets/plant.zip --candidate
+# After comparing the validation metrics and robustness results
+Copy-Item ml/outputs/candidate.pt ml/outputs/mobile.pt
 .venv/Scripts/python export_web.py
+.venv/Scripts/python verify_inputs.py
+.venv/Scripts/python verify_xai.py datasets/plant.zip
 npm.cmd --prefix frontend run build
 .venv/Scripts/python verify_mobile.py
 ```
@@ -58,6 +66,29 @@ Reference reading includes [UMN Extension on early blight](https://extension.umn
 
 Run `python export_web.py` with ml/outputs/mobile.pt, then `python verify_xai.py datasets/plant.zip`. The exporter differentiates the winning pre-softmax score through the classifier in evaluation mode. Global average pooling makes the channel gradients spatially constant. The graph weights the final 576 feature maps by those gradients, sums them, applies ReLU and divides by the peak. The API returns the 5 × 5 grid as gradcam alongside label, score and edgeChanged. The browser runs the same ONNX graph locally. Historical scans without a grid need a new scan.
 
-On the first five validation filenames per class in sorted order, all 190 maps were nonempty. Maximum absolute difference from independent PyTorch autograd was 0.000036 or less. Original predictions were correct on 189 of 190. Covering the outer 10% on each side with the normalization mean changed 21 predictions and reduced correct classifications to 168. Reducing brightness by 30% changed two predictions. These checks measure sensitivity on a small validation subset. The border may include the leaf. No lesion masks or independent field data were used. Do not infer localization accuracy from gradient agreement.
+For the original baseline, on the first five validation filenames per class in sorted order, all 190 maps were nonempty. Maximum absolute difference from independent PyTorch autograd was 0.000036 or less. Original predictions were correct on 189 of 190. Covering the outer 10% on each side with the normalization mean changed 21 predictions and reduced correct classifications to 168. Reducing brightness by 30% changed two predictions. These checks measure sensitivity on a small validation subset. The border may include the leaf. No lesion masks or independent field data were used. Do not infer localization accuracy from gradient agreement.
 
 Reports with low scores, changed labels, mismatched crops or missing maps withhold care suggestions. The guidance module uses fixed rules keyed to predictions. Specific organic-compatible and chemical-control discussions currently cover apple scab, potato and tomato early blight, and squash powdery mildew. These references do not establish local pesticide registrations.
+
+
+## Background and lighting evaluation
+
+The frozen MobileNetV3-Small backbone provides 576 features per photo. Fine-tuning used all 70,295 original training feature vectors plus 3,389 background replacements. A color rule on 4 × 4 pixel tiles followed by dilation and erosion estimates the leaf. Masks covering 9% or less or 94% or more were excluded from augmentation. A randomized color and block texture replaces the remaining background. This is training augmentation only. At prediction time the full image is preserved for explanation.
+
+The classifier was optimized for six epochs with clean and augmented cross-entropy and a penalty for changing the original clean predictions. Epoch four had the most correct striped composites among candidates with fewer label changes and at most 35 fewer correct original images than baseline. The mask can include soil, exclude damaged tissue or miss a leaf. No pixel-level ground truth was available.
+
+| Input | Baseline correct | Updated correct | Baseline changes | Updated changes |
+|---|---:|---:|---:|---:|
+| Original validation | 17357/17572 | 17333/17572 | — | — |
+| Striped background | 463/836 | 523/836 | 377 | 316 |
+| Neutral background | 273/335 | 290/335 | 62 | 43 |
+| Brown background | 246/335 | 288/335 | 89 | 46 |
+| Light blue background | 247/335 | 307/335 | 90 | 31 |
+| Brightness × 0.7 | 369/380 | 371/380 | 8 | 5 |
+| Brightness × 1.3 | 374/380 | 374/380 | 6 | 8 |
+
+Changes count predictions that differ from the same photo before perturbation. The striped set used 836 eligible masks from 950 sampled validation images. The other tests used the last ten sorted validation filenames per class and 335 eligible masks for background changes. Subsets can overlap. All counts measure classifier outputs before the rejection check. See ml/outputs/background_metrics.json, conditions.json and support_metrics.json. Regenerate conditions.pt and composites-*.pt after changing masks, input data or the backbone.
+
+The support check compares normalized pooled features to 38 training class centers using maximum cosine similarity. The cutoff is the 0.5th percentile on the training set. It rejected 91 of 17,572 supported validation examples. This check may reject real leaves or accept unrelated objects. It is independent of the class score and edge check.
+
+On the updated model the exported Grad-CAM grid agreed with autograd within 0.000028 across the 190-image check. The API declined three images. All 187 remaining maps were nonempty, with 185 correct predictions. The synthetic blank, checkerboard, gradient, noise and striped inputs were all rejected. On the separate solid-color probe, the screen rejected 18 neutral, 8 brown and 12 light blue composites.

@@ -15,7 +15,7 @@ export default function About(){
   return ()=>ctrl.abort()
  },[])
  return <div className="mx-auto max-w-5xl space-y-4 px-4 py-10"><H1>{t("About AgriDetect AI","AgriDetect AI के बारे में")}</H1>
- <Card>{t("A bilingual guide to 14 crops using MobileNetV3-Small. The model correctly classified 17,357 of 17,572 validation images. Performance on farms may differ.","MobileNetV3-Small पर आधारित 14 फसलों की द्विभाषी मार्गदर्शिका। मॉडल ने 17,572 सत्यापन चित्रों में 17,357 सही पहचाने। खेत में परिणाम अलग हो सकते हैं।")}</Card>
+ <Card>{t("A bilingual guide to 14 crops using MobileNetV3-Small. The model correctly classified 17,333 of 17,572 validation images. Performance on farms may differ.","MobileNetV3-Small पर आधारित 14 फसलों की द्विभाषी मार्गदर्शिका। मॉडल ने 17,572 सत्यापन चित्रों में 17,333 सही पहचाने। खेत में परिणाम अलग हो सकते हैं।")}</Card>
  <Card><h2 className="font-semibold">{t("Model information","मॉडल की जानकारी")}</h2>
  <p>{info?info.model+" · "+info.classes.length+" "+t("categories","श्रेणियाँ"):"MobileNetV3-Small"}</p>
  <a className="underline" href="https://agridetect35-api.onrender.com/docs">{t("FastAPI documentation","FastAPI का विवरण")}</a></Card>

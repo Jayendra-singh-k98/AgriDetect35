@@ -47,6 +47,7 @@ async function predict({img,file}){
   const data=new FormData()
   data.append('file',file)
   const res=await fetch('/api/predict',{method:'POST',body:data})
+  if(res.status===422)throw Error("unsupported")
   if(!res.ok)throw Error()
   const {label,score,gradcam,edgeChanged}=await res.json()
   return {engine:"api",id:localAPI.classes.indexOf(label),score,gradcam,edgeChanged}
@@ -65,7 +66,8 @@ async function predict({img,file}){
 
  const x=new Float32Array(n*3)
  for(let c=0;c<3;c++)for(let i=0;i<n;i++)x[c*n+i]=(pixels[4*i+c]/255-[.485,.456,.406][c])/[.229,.224,.225][c]
- const {scores,gradcam}=await session.runtime.run({leaf:new window.ort.Tensor('float32',x,[1,3,size,size])})
+ const {scores,gradcam,similarity}=await session.runtime.run({leaf:new window.ort.Tensor('float32',x,[1,3,size,size])})
+ if(!Number.isFinite(similarity?.data[0])||similarity.data[0]<local.minimumSimilarity)throw Error("unsupported")
  const max=Math.max(...scores.data)
  const masked=new Float32Array(x.length)
  const edge=Math.floor(size/10)
