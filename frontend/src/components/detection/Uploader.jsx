@@ -15,10 +15,12 @@ export default function Uploader() {
   const ref = useRef(null);
   const router = useRouter();
   const [file,setFile]=useState(null);
+  const [expected,setExpected]=useState("")
   const camera=useRef(null);
   const { t,hi,save } = useApp();
   const take = (f) => {
     if (!f) return;
+    setExpected("")
     const err = validateImage(f);
     setError(err?t(err,"5 MB तक की JPG या PNG फ़ोटो चुनें।"):"");
     if (err) return;
@@ -31,7 +33,8 @@ export default function Uploader() {
     setError("")
     try {
       const record=await analyzeLeaf(file,img)
-      save(record)
+      const crop=crops.find(c=>c[1]===expected)
+      save({...record,expected,cropMismatch:Boolean(crop && (record.index<crop[3]||record.index>crop[4]))})
       router.push("/results/report/?id="+record.id)
     } catch(e){
       setError(e.message==="contrast"?t("Too little detail. Retake a clear photo of one leaf.","पत्ता साफ़ नहीं दिख रहा है। एक पत्ते की स्पष्ट फ़ोटो दोबारा लें।"):e.message==="size"?t("Choose a photo below 25 megapixels.","25 मेगापिक्सेल से छोटी फ़ोटो चुनें।"):t("Scan failed. Check your connection and try another clear photo.","जाँच विफल रही। कनेक्शन जाँचकर दूसरी साफ़ फ़ोटो चुनें।"))
@@ -44,6 +47,12 @@ export default function Uploader() {
         {img ? (
           <div className="space-y-4">
             <img src={img} alt={t("Selected leaf","चुना हुआ पत्ता")} className="mx-auto max-h-80 rounded-xl" />
+            <label className="block text-center">{t("Which crop is this? (optional)","यह कौन सी फसल है? (वैकल्पिक)")}
+              <select disabled={loading} className="ml-2 rounded-lg border bg-white p-2 text-green-950" value={expected} onChange={e=>setExpected(e.target.value)}>
+                <option value="">{t("Unknown","पता नहीं")}</option>
+                {crops.map(c=><option key={c[1]} value={c[1]}>{c[0]} {c[hi?2:1]}</option>)}
+              </select>
+            </label>
             <div className="flex flex-wrap justify-center gap-3">
               <button className={btn} disabled={loading} onClick={analyze}>{loading && <Loader2 className="animate-spin" size={18} />}{loading?t("Analyzing…","जाँच जारी है…"):t("Analyze image","जाँच शुरू करें")}</button>
               <button className={btn2} disabled={loading} onClick={() => ref.current.click()}><RefreshCw size={16} />{t("Replace image","फ़ोटो बदलें")}</button>
